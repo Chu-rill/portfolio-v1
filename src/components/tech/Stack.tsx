@@ -7,7 +7,10 @@ interface StackGroup {
 
 // The projects above already list their own stacks; this is the toolbox at a glance.
 const groups: StackGroup[] = [
-  { label: "Languages", items: ["TypeScript", "Java", "Go", "PHP"] },
+  {
+    label: "Languages",
+    items: ["JavaScript", "TypeScript", "Java", "Go", "PHP", "C#"],
+  },
   {
     label: "Backend and data",
     items: [
