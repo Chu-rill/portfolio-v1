@@ -1,9 +1,11 @@
 ---
 title: Supabase for Image Storage
-description: Why i Ditched Local File Systems.
+description: Why I ditched local file systems.
 date: 2025-08-19
 tags: [supabase, storage bucket]
 cover: /images/storage.webp
+coverSize: 480x264
+coverAlt: Illustration: a cloud labelled Cloud Storage connected to music, videos, documents, pictures, files, contacts and sharing.
 draft: false
 ---
 

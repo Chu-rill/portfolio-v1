@@ -4,6 +4,8 @@ description: Learning how the internet works through WebRTC.
 date: 2025-09-30
 tags: [WebRTC, TURN, STUN, Networking, RealTimeApps]
 cover: /images/stun.jpeg
+coverSize: 480x382
+coverAlt: Diagram: Client A and Client B each ask a STUN server for their public address (Who am I? You are x.x.x.x:y); a TURN server between them relays the media when a direct path fails.
 draft: false
 ---
 

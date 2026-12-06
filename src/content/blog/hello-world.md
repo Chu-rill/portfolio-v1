@@ -21,6 +21,8 @@ Frontmatter fields:
 | `date`        | yes      | `YYYY-MM-DD`, used for sorting          |
 | `tags`        | no       | `[react, typescript]`                   |
 | `cover`       | no       | Path in `public/`, e.g. `/images/x.png` |
+| `coverAlt`    | no       | What the cover shows; leave out if decorative |
+| `coverSize`   | no       | Cover's pixel size, e.g. `1200x675`     |
 | `draft`       | no       | `true` hides it in production           |
 
 ## Code blocks are highlighted

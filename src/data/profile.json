@@ -1,13 +1,14 @@
 {
   "name": "Churchill Daniel",
-  "role": "Software Developer",
+  "role": "Backend Engineer",
   "location": "Hamilton, ON",
-  "tagline": "I build fast, scalable, delightful web applications that users love.",
+  "tagline": "Backend engineer building real-time systems.",
   "bio": "A software developer who turns ideas into production-ready web, SaaS, and AI products. I focus on clean architecture, performance, and developer experience.",
   "email": "churchilldaniel687@gmail.com",
   "phone": "+1 (613) 355-0154",
   "yearsExperience": 3,
-  "image": "/images/profile2.webp",
+  "image": "/images/profile.webp",
+  "shareImage": "/images/profile2.webp",
   "resume": "/Resume.pdf",
   "socials": {
     "github": "https://github.com/Chu-rill",

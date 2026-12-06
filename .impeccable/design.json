@@ -1,0 +1,543 @@
+{
+  "schemaVersion": 2,
+  "generatedAt": "2026-12-06T19:59:34+00:00",
+  "title": "Design System: Churchill Daniel",
+  "extensions": {
+    "colorMeta": {
+      "accent": {
+        "role": "primary",
+        "displayName": "Signal Blue",
+        "tonalRamp": [
+          "#172554",
+          "#1e3a8a",
+          "#1e40af",
+          "#1d4ed8",
+          "#2563eb",
+          "#6ea8ff",
+          "#9cc3ff",
+          "#dbe6fd"
+        ]
+      },
+      "accent-strong": {
+        "role": "primary",
+        "displayName": "Signal Blue, Deep",
+        "tonalRamp": [
+          "#172554",
+          "#1e3a8a",
+          "#1e40af",
+          "#1d4ed8",
+          "#2563eb",
+          "#6ea8ff",
+          "#9cc3ff",
+          "#dbe6fd"
+        ]
+      },
+      "accent-dark": {
+        "role": "primary",
+        "displayName": "Signal Blue (dark theme)",
+        "tonalRamp": [
+          "#172554",
+          "#1e3a8a",
+          "#1e40af",
+          "#1d4ed8",
+          "#2563eb",
+          "#6ea8ff",
+          "#9cc3ff",
+          "#dbe6fd"
+        ]
+      },
+      "accent-strong-dark": {
+        "role": "primary",
+        "displayName": "Signal Blue, Light (dark theme)",
+        "tonalRamp": [
+          "#172554",
+          "#1e3a8a",
+          "#1e40af",
+          "#1d4ed8",
+          "#2563eb",
+          "#6ea8ff",
+          "#9cc3ff",
+          "#dbe6fd"
+        ]
+      },
+      "selection": {
+        "role": "primary",
+        "displayName": "Selection Tint",
+        "tonalRamp": [
+          "#172554",
+          "#1e3a8a",
+          "#1e40af",
+          "#1d4ed8",
+          "#2563eb",
+          "#6ea8ff",
+          "#9cc3ff",
+          "#dbe6fd"
+        ]
+      },
+      "selection-dark": {
+        "role": "primary",
+        "displayName": "Selection Tint (dark theme)",
+        "tonalRamp": [
+          "#172554",
+          "#1e3a8a",
+          "#1e40af",
+          "#1d4ed8",
+          "#2563eb",
+          "#6ea8ff",
+          "#9cc3ff",
+          "#dbe6fd"
+        ]
+      },
+      "canvas": {
+        "role": "neutral",
+        "displayName": "Paper White",
+        "tonalRamp": [
+          "#111317",
+          "#5b616b",
+          "#8a9099",
+          "#d3d6db",
+          "#e6e8eb",
+          "#f6f7f8",
+          "#fafbfb",
+          "#ffffff"
+        ]
+      },
+      "wash": {
+        "role": "neutral",
+        "displayName": "Wash",
+        "tonalRamp": [
+          "#111317",
+          "#5b616b",
+          "#8a9099",
+          "#d3d6db",
+          "#e6e8eb",
+          "#f6f7f8",
+          "#fafbfb",
+          "#ffffff"
+        ]
+      },
+      "ink": {
+        "role": "neutral",
+        "displayName": "Ink",
+        "tonalRamp": [
+          "#111317",
+          "#5b616b",
+          "#8a9099",
+          "#d3d6db",
+          "#e6e8eb",
+          "#f6f7f8",
+          "#fafbfb",
+          "#ffffff"
+        ]
+      },
+      "muted": {
+        "role": "neutral",
+        "displayName": "Muted Graphite",
+        "tonalRamp": [
+          "#111317",
+          "#5b616b",
+          "#8a9099",
+          "#d3d6db",
+          "#e6e8eb",
+          "#f6f7f8",
+          "#fafbfb",
+          "#ffffff"
+        ]
+      },
+      "faint": {
+        "role": "neutral",
+        "displayName": "Faint",
+        "tonalRamp": [
+          "#111317",
+          "#5b616b",
+          "#8a9099",
+          "#d3d6db",
+          "#e6e8eb",
+          "#f6f7f8",
+          "#fafbfb",
+          "#ffffff"
+        ]
+      },
+      "line": {
+        "role": "neutral",
+        "displayName": "Hairline",
+        "tonalRamp": [
+          "#111317",
+          "#5b616b",
+          "#8a9099",
+          "#d3d6db",
+          "#e6e8eb",
+          "#f6f7f8",
+          "#fafbfb",
+          "#ffffff"
+        ]
+      },
+      "line-strong": {
+        "role": "neutral",
+        "displayName": "Strong Hairline",
+        "tonalRamp": [
+          "#111317",
+          "#5b616b",
+          "#8a9099",
+          "#d3d6db",
+          "#e6e8eb",
+          "#f6f7f8",
+          "#fafbfb",
+          "#ffffff"
+        ]
+      },
+      "on-ink": {
+        "role": "neutral",
+        "displayName": "On-Ink",
+        "tonalRamp": [
+          "#111317",
+          "#5b616b",
+          "#8a9099",
+          "#d3d6db",
+          "#e6e8eb",
+          "#f6f7f8",
+          "#fafbfb",
+          "#ffffff"
+        ]
+      },
+      "canvas-dark": {
+        "role": "neutral",
+        "displayName": "Night Ground",
+        "tonalRamp": [
+          "#0b0c0e",
+          "#131518",
+          "#22252a",
+          "#30343a",
+          "#5d636c",
+          "#9ca3ad",
+          "#c9ced5",
+          "#ededef"
+        ]
+      },
+      "wash-dark": {
+        "role": "neutral",
+        "displayName": "Wash (dark theme)",
+        "tonalRamp": [
+          "#0b0c0e",
+          "#131518",
+          "#22252a",
+          "#30343a",
+          "#5d636c",
+          "#9ca3ad",
+          "#c9ced5",
+          "#ededef"
+        ]
+      },
+      "ink-dark": {
+        "role": "neutral",
+        "displayName": "Ink (dark theme)",
+        "tonalRamp": [
+          "#0b0c0e",
+          "#131518",
+          "#22252a",
+          "#30343a",
+          "#5d636c",
+          "#9ca3ad",
+          "#c9ced5",
+          "#ededef"
+        ]
+      },
+      "muted-dark": {
+        "role": "neutral",
+        "displayName": "Muted Graphite (dark theme)",
+        "tonalRamp": [
+          "#0b0c0e",
+          "#131518",
+          "#22252a",
+          "#30343a",
+          "#5d636c",
+          "#9ca3ad",
+          "#c9ced5",
+          "#ededef"
+        ]
+      },
+      "faint-dark": {
+        "role": "neutral",
+        "displayName": "Faint (dark theme)",
+        "tonalRamp": [
+          "#0b0c0e",
+          "#131518",
+          "#22252a",
+          "#30343a",
+          "#5d636c",
+          "#9ca3ad",
+          "#c9ced5",
+          "#ededef"
+        ]
+      },
+      "line-dark": {
+        "role": "neutral",
+        "displayName": "Hairline (dark theme)",
+        "tonalRamp": [
+          "#0b0c0e",
+          "#131518",
+          "#22252a",
+          "#30343a",
+          "#5d636c",
+          "#9ca3ad",
+          "#c9ced5",
+          "#ededef"
+        ]
+      },
+      "line-strong-dark": {
+        "role": "neutral",
+        "displayName": "Strong Hairline (dark theme)",
+        "tonalRamp": [
+          "#0b0c0e",
+          "#131518",
+          "#22252a",
+          "#30343a",
+          "#5d636c",
+          "#9ca3ad",
+          "#c9ced5",
+          "#ededef"
+        ]
+      },
+      "on-ink-dark": {
+        "role": "neutral",
+        "displayName": "On-Ink (dark theme)",
+        "tonalRamp": [
+          "#0b0c0e",
+          "#131518",
+          "#22252a",
+          "#30343a",
+          "#5d636c",
+          "#9ca3ad",
+          "#c9ced5",
+          "#ededef"
+        ]
+      }
+    },
+    "typographyMeta": {
+      "display": {
+        "displayName": "Display",
+        "purpose": "The hero headline only. 2.5rem below sm."
+      },
+      "headline": {
+        "displayName": "Headline",
+        "purpose": "The closing contact question and blog post titles."
+      },
+      "title": {
+        "displayName": "Title",
+        "purpose": "The lead project's name."
+      },
+      "section-heading": {
+        "displayName": "Section heading",
+        "purpose": "h2 in the left column of every section; position marks it, not size."
+      },
+      "item-title": {
+        "displayName": "Item title",
+        "purpose": "Project names, roles, post titles."
+      },
+      "lead": {
+        "displayName": "Lead",
+        "purpose": "Hero sentence and contact line, muted, 52-56ch."
+      },
+      "body": {
+        "displayName": "Body",
+        "purpose": "Descriptions and highlights, muted, 60-64ch."
+      },
+      "label": {
+        "displayName": "Label",
+        "purpose": "Spec labels, meta lines, nav, buttons."
+      },
+      "caption": {
+        "displayName": "Caption",
+        "purpose": "Figure captions and spec-row notes."
+      },
+      "mono": {
+        "displayName": "Mono",
+        "purpose": "Dates, figures and stack names only, tabular numerals."
+      },
+      "article": {
+        "displayName": "Article",
+        "purpose": "Blog post bodies: 18px at 1.7 in a 40rem column (~70 characters a line). In-article h2 at the title step (1.5rem), h3 at 1.125rem/600, more space above than below; code blocks 14px mono."
+      }
+    },
+    "shadows": [
+      {
+        "name": "hairline-outline",
+        "value": "inset 0 0 0 1px var(--line-strong)",
+        "purpose": "Secondary button border."
+      },
+      {
+        "name": "nav-underline",
+        "value": "0 1px 0 var(--line)",
+        "purpose": "Fixed nav once scrolled or with the mobile menu open."
+      },
+      {
+        "name": "popover",
+        "value": "0 0 0 1px var(--line), 0 12px 32px -12px rgb(0 0 0 / 0.18)",
+        "purpose": "The one soft shadow: true overlays only (share menu, back-to-top button). Page content never lifts."
+      }
+    ],
+    "motion": [
+      {
+        "name": "ease-entrance",
+        "value": "cubic-bezier(0.16, 1, 0.3, 1)",
+        "purpose": "Hero first-paint entrance in CSS (.rise, order via --i): fade from 0, rise 6px, 600ms, 60ms stagger after 50ms."
+      },
+      {
+        "name": "pop",
+        "value": "150ms ease-out, from 4px",
+        "purpose": "Share menu fades in from 4px (.pop; --pop-from flips direction when it opens upward). No exit animation."
+      },
+      {
+        "name": "state-change",
+        "value": "150ms ease-out",
+        "purpose": "Color, opacity and underline transitions on interactive elements; nav underline and back-to-top fade 200ms."
+      },
+      {
+        "name": "reduced-motion",
+        "value": ".rise/.pop animation: none; transitions 0.01ms; scripted scroll behavior 'auto' (scrollBehavior() in src/lib/scroll.ts)",
+        "purpose": "Under the OS reduced-motion setting entrances are off, transitions collapse and in-page navigation jumps. No animation library ships."
+      }
+    ],
+    "breakpoints": [
+      {
+        "name": "sm",
+        "value": "640px"
+      },
+      {
+        "name": "md",
+        "value": "768px"
+      },
+      {
+        "name": "lg",
+        "value": "1024px"
+      }
+    ]
+  },
+  "components": [
+    {
+      "name": "Primary Button",
+      "kind": "button",
+      "refersTo": "button-primary",
+      "description": "Ink plate; one per action group (Resume in hero, Copy email in contact).",
+      "html": "<a class=\"ds-btn-primary\" href=\"#\">Resume (PDF) <svg width=\"16\" height=\"16\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M7 7h10v10\"/><path d=\"M7 17 17 7\"/></svg></a>",
+      "css": ".ds-btn-primary { font-family: 'Geist Variable', system-ui, sans-serif; display: inline-flex; align-items: center; gap: 8px; padding: 10px 16px; border-radius: 6px; font-size: 14px; line-height: 20px; font-weight: 500; text-decoration: none; background: var(--ink, #111317); color: var(--on-ink, #ffffff); transition: opacity 150ms ease-out; } .ds-btn-primary:hover { opacity: 0.86; } .ds-btn-primary:focus-visible { outline: 2px solid var(--accent, #2563eb); outline-offset: 3px; }"
+    },
+    {
+      "name": "Secondary Button",
+      "kind": "button",
+      "refersTo": "button-secondary",
+      "description": "Hairline-outlined companion action; Copy email in the hero.",
+      "html": "<button type=\"button\" class=\"ds-btn-secondary\"><svg width=\"16\" height=\"16\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><rect width=\"14\" height=\"14\" x=\"8\" y=\"8\" rx=\"2\"/><path d=\"M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2\"/></svg><span>Copy email</span></button>",
+      "css": ".ds-btn-secondary { font-family: 'Geist Variable', system-ui, sans-serif; display: inline-flex; align-items: center; gap: 8px; padding: 10px 16px; border: 0; border-radius: 6px; font-size: 14px; line-height: 20px; font-weight: 500; background: transparent; color: var(--ink, #111317); box-shadow: inset 0 0 0 1px var(--line-strong, #d3d6db); cursor: pointer; transition: background-color 150ms ease-out; } .ds-btn-secondary:hover { background: var(--wash, #f6f7f8); } .ds-btn-secondary:focus-visible { outline: 2px solid var(--accent, #2563eb); outline-offset: 3px; }"
+    },
+    {
+      "name": "Text Link",
+      "kind": "custom",
+      "refersTo": "text-link",
+      "description": "Accent link with a tinted underline; external links carry an up-right arrow and a hidden '(opens in a new tab)'. On touch screens an invisible box extends the tap area to about 44px.",
+      "html": "<a class=\"ds-link\" href=\"#\">Live app <svg width=\"14\" height=\"14\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M7 7h10v10\"/><path d=\"M7 17 17 7\"/></svg><span class=\"ds-sr-only\"> (opens in a new tab)</span></a>",
+      "css": ".ds-link { font-family: 'Geist Variable', system-ui, sans-serif; display: inline-flex; align-items: center; gap: 4px; font-size: 14px; color: var(--accent, #2563eb); text-decoration: underline; text-underline-offset: 0.2em; text-decoration-thickness: 1px; text-decoration-color: color-mix(in srgb, var(--accent, #2563eb) 35%, transparent); transition: text-decoration-color 150ms ease-out; } .ds-link:hover { text-decoration-color: var(--accent, #2563eb); } .ds-link:focus-visible { outline: 2px solid var(--accent, #2563eb); outline-offset: 3px; border-radius: 4px; } .ds-sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; } @media (pointer: coarse) { .ds-link { position: relative; } .ds-link::after { content: ''; position: absolute; inset: -12px -8px; } }"
+    },
+    {
+      "name": "Navigation",
+      "kind": "nav",
+      "refersTo": "nav-link",
+      "description": "Slim fixed bar: name left, muted section links right, divider, theme toggle.",
+      "html": "<nav class=\"ds-nav\" aria-label=\"Primary\"><a class=\"ds-nav-name\" href=\"#\">Churchill Daniel</a><div class=\"ds-nav-links\"><a class=\"ds-nav-link is-active\" aria-current=\"location\" href=\"#\">Work</a><a class=\"ds-nav-link\" href=\"#\">Writing</a><a class=\"ds-nav-link\" href=\"#\">Contact</a><a class=\"ds-nav-link\" href=\"#\">Resume</a><span class=\"ds-nav-divider\" aria-hidden=\"true\"></span><button type=\"button\" class=\"ds-icon-btn\" aria-label=\"Switch to dark theme\"><svg width=\"16\" height=\"16\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z\"/></svg></button></div></nav>",
+      "css": ".ds-nav { font-family: 'Geist Variable', system-ui, sans-serif; display: flex; align-items: center; justify-content: space-between; height: 56px; padding: 0 24px; background: color-mix(in srgb, var(--canvas, #ffffff) 85%, transparent); backdrop-filter: blur(4px); box-shadow: 0 1px 0 var(--line, #e6e8eb); } .ds-nav-name { font-size: 15px; font-weight: 600; letter-spacing: -0.025em; color: var(--ink, #111317); text-decoration: none; } .ds-nav-links { display: flex; align-items: center; gap: 4px; } .ds-nav-link { padding: 6px 10px; border-radius: 6px; font-size: 14px; color: var(--muted, #5b616b); text-decoration: none; transition: color 150ms; } .ds-nav-link:hover, .ds-nav-link.is-active { color: var(--ink, #111317); } .ds-nav-link:focus-visible, .ds-icon-btn:focus-visible { outline: 2px solid var(--accent, #2563eb); outline-offset: 3px; } .ds-nav-divider { width: 1px; height: 16px; margin: 0 8px; background: var(--line, #e6e8eb); } .ds-icon-btn { display: inline-flex; align-items: center; justify-content: center; width: 32px; height: 32px; border: 0; border-radius: 6px; background: transparent; color: var(--muted, #5b616b); cursor: pointer; transition: color 150ms; } .ds-icon-btn:hover { color: var(--ink, #111317); }"
+    },
+    {
+      "name": "Ledger Rows",
+      "kind": "custom",
+      "description": "The system's container: label column plus content, hairline-divided. Used for projects, experience, posts (PostList, on the home page and the writing index), the stack and certifications. Replaces cards.",
+      "html": "<ul class=\"ds-ledger\"><li><time class=\"ds-ledger-date\">Jul 2024 – May 2025</time><div><p class=\"ds-ledger-title\">Backend Developer <span>· Melcom eX</span></p><p class=\"ds-ledger-body\">APIs and data layers on NestJS and PostgreSQL.</p><p class=\"ds-ledger-meta\">NestJS · PostgreSQL · Redis · Docker</p></div></li><li><time class=\"ds-ledger-date\">Sep 2024 – Present</time><div><p class=\"ds-ledger-title\">Core Team Member <span>· GDG on Campus</span></p><p class=\"ds-ledger-body\">Community events and workshops.</p></div></li></ul>",
+      "css": ".ds-ledger { font-family: 'Geist Variable', system-ui, sans-serif; list-style: none; margin: 0; padding: 0; border-top: 1px solid var(--line, #e6e8eb); border-bottom: 1px solid var(--line, #e6e8eb); } .ds-ledger li { display: grid; grid-template-columns: 10rem 1fr; gap: 32px; padding: 20px 0; } .ds-ledger li + li { border-top: 1px solid var(--line, #e6e8eb); } .ds-ledger-date { font-family: 'Geist Mono Variable', ui-monospace, monospace; font-size: 13px; line-height: 24px; color: var(--muted, #5b616b); font-variant-numeric: tabular-nums; } .ds-ledger-title { margin: 0; font-size: 16px; line-height: 24px; font-weight: 500; color: var(--ink, #111317); } .ds-ledger-title span { color: var(--muted, #5b616b); font-weight: 400; } .ds-ledger-body { margin: 4px 0 0; max-width: 64ch; line-height: 1.625; color: var(--muted, #5b616b); } .ds-ledger-meta { margin: 12px 0 0; font-family: 'Geist Mono Variable', ui-monospace, monospace; font-size: 12px; color: var(--muted, #5b616b); }"
+    },
+    {
+      "name": "Spec Rows",
+      "kind": "custom",
+      "description": "Exact figures for the lead project: muted label, mono value, caption note.",
+      "html": "<dl class=\"ds-spec\"><div><dt>Message latency</dt><dd><span>under 200 ms</span><small>WebSockets and Redis</small></dd></div><div><dt>Video room size</dt><dd><span>up to 50 participants</span><small>WebRTC, peer-to-peer</small></dd></div></dl>",
+      "css": ".ds-spec { font-family: 'Geist Variable', system-ui, sans-serif; margin: 0; border-top: 1px solid var(--line, #e6e8eb); border-bottom: 1px solid var(--line, #e6e8eb); } .ds-spec > div { display: grid; grid-template-columns: 8.5rem 1fr; gap: 16px; padding: 14px 0; } .ds-spec > div + div { border-top: 1px solid var(--line, #e6e8eb); } .ds-spec dt { font-size: 14px; color: var(--muted, #5b616b); } .ds-spec dd { margin: 0; } .ds-spec dd span { font-family: 'Geist Mono Variable', ui-monospace, monospace; font-size: 14px; color: var(--ink, #111317); font-variant-numeric: tabular-nums; } .ds-spec dd small { display: block; margin-top: 2px; font-size: 12px; color: var(--muted, #5b616b); }"
+    },
+    {
+      "name": "Media Frame",
+      "kind": "card",
+      "refersTo": "media-frame",
+      "description": "Screenshot or portrait in a wash frame with a hairline ring and muted caption.",
+      "html": "<figure class=\"ds-media\"><div class=\"ds-media-frame\"></div><figcaption>Chat: rooms, friends and live messages</figcaption></figure>",
+      "css": ".ds-media { font-family: 'Geist Variable', system-ui, sans-serif; margin: 0; max-width: 360px; } .ds-media-frame { aspect-ratio: 1376 / 790; border-radius: 8px; overflow: hidden; background: var(--wash, #f6f7f8); box-shadow: 0 0 0 1px var(--line, #e6e8eb); } .ds-media figcaption { margin-top: 8px; font-size: 12px; color: var(--muted, #5b616b); }"
+    },
+    {
+      "name": "Popover",
+      "kind": "custom",
+      "refersTo": "popover",
+      "description": "The only floating surface: canvas plate, hairline ring, one soft offset shadow, 150ms fade-in from 4px. Used by the share menu and the back-to-top button.",
+      "html": "<div class=\"ds-popover\" role=\"dialog\" aria-label=\"Share this post\"><p class=\"ds-popover-label\">Link preview</p><div class=\"ds-popover-copy\"><span>example.com/blog/webRTC</span><button class=\"ds-popover-btn\" type=\"button\"><svg width=\"16\" height=\"16\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><rect width=\"14\" height=\"14\" x=\"8\" y=\"8\" rx=\"2\"/><path d=\"M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2\"/></svg>Copy link</button></div></div>",
+      "css": ".ds-popover { font-family: 'Geist Variable', system-ui, sans-serif; width: 22rem; padding: 16px; border-radius: 8px; background: var(--canvas, #ffffff); box-shadow: 0 0 0 1px var(--line, #e6e8eb), 0 12px 32px -12px rgb(0 0 0 / 0.18); animation: ds-pop 150ms ease-out both; } @keyframes ds-pop { from { opacity: 0; transform: translateY(-4px); } } @media (prefers-reduced-motion: reduce) { .ds-popover { animation: none; } } .ds-popover-label { margin: 0 0 8px; font-size: 12px; color: var(--muted, #5b616b); } .ds-popover-copy { display: flex; align-items: center; gap: 8px; padding: 4px 4px 4px 12px; border-radius: 6px; box-shadow: inset 0 0 0 1px var(--line, #e6e8eb); } .ds-popover-copy span { flex: 1; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-family: 'Geist Mono Variable', ui-monospace, monospace; font-size: 12px; color: var(--muted, #5b616b); } .ds-popover-btn { display: inline-flex; align-items: center; gap: 8px; padding: 6px 12px; border: none; border-radius: 6px; font: inherit; font-size: 14px; font-weight: 500; background: var(--ink, #111317); color: var(--on-ink, #ffffff); cursor: pointer; transition: opacity 150ms ease-out; } .ds-popover-btn:hover { opacity: 0.86; } .ds-popover-btn:focus-visible { outline: 2px solid var(--accent, #2563eb); outline-offset: 3px; }"
+    }
+  ],
+  "narrative": {
+    "northStar": "The Engineer's Ledger",
+    "overview": "The category standard played straight. The page reads like a well-kept ledger: one column of headings on the left, entries on the right, hairline rules between them, and nothing decorating the evidence. Projects, roles, dates and figures carry the argument; the type and the grid only make them easy to scan in a minute. Its peers are the personal sites of Paco Coursey and Rauno and the product surfaces of Linear and Vercel: neutral ground, one typeface family, one blue, small radii, exact numbers.\n\nDensity is moderate and even. Every home section shares one frame (a 1px top rule, a 10rem heading column, a content column) so the page has a single rhythm from Work to Contact. Light and dark are equal citizens: the same semantic names (canvas, ink, muted, line, accent) swap underneath, and the OS preference decides first.\n\nConfirmed rejections, from the direction the user chose: gradient text, glow, particles, tiles, stat cards, and cards used as page structure. The site this replaced was a dark gradient template; this system exists so it does not drift back.",
+    "keyCharacteristics": [
+      "White or near-black ground, near-black or near-white ink, one AA-passing blue.",
+      "Geist for all words; Geist Mono only for figures, dates and stack names, always tabular.",
+      "Structure from 1px hairlines and a shared label column, never from boxes.",
+      "Small radii (6px controls, 8px media), no drop shadows.",
+      "One quiet staggered entrance at first paint; nothing loops.",
+      "Link-preview images (vite-plugins/blogPreviews.ts) use the same faces from static files (Geist, Geist Mono) on the dark canvas, so a shared link looks like the page it opens."
+    ],
+    "rules": [
+      {
+        "name": "The One Blue Rule",
+        "body": "Blue means \"this is a link or has focus.\" It never fills a surface, a button, a badge or a heading.",
+        "section": "colors"
+      },
+      {
+        "name": "The Semantic Names Rule",
+        "body": "Components name what a color is for (canvas, ink, muted, line, accent), never a shade per theme. Add a theme by swapping the variables, not by adding `dark:` overrides.",
+        "section": "colors"
+      },
+      {
+        "name": "The Mono Means Data Rule",
+        "body": "Geist Mono is reserved for figures, dates and stack names, always with tabular numerals. Never for headings, labels or decoration.",
+        "section": "typography"
+      },
+      {
+        "name": "The Sentence Case Rule",
+        "body": "Every heading, label and button is sentence case at its natural tracking. No uppercase, no letter-spaced small text.",
+        "section": "typography"
+      },
+      {
+        "name": "The Shared Column Rule",
+        "body": "Any new home section uses the section frame and aligns its labels to the 10rem column. A section that invents its own grid breaks the ledger.",
+        "section": "layout"
+      },
+      {
+        "name": "The Lines Not Lifts Rule",
+        "body": "If something needs separating, draw a 1px rule. Nothing on the page floats; only overlays that cover the page (the `.popover` surface) get the one soft shadow.",
+        "section": "elevation"
+      }
+    ],
+    "dos": [
+      "**Do** build every home section from the shared frame: 1px top rule, 10rem heading column, content column.",
+      "**Do** separate entries with 1px `line` dividers in ledger rows.",
+      "**Do** set dates, figures and stack names in Geist Mono with tabular numerals, and nothing else.",
+      "**Do** keep running copy in `muted` and names, titles and values in `ink`, with measures of 52-64ch.",
+      "**Do** spend `accent` only on links and the focus ring.",
+      "**Do** reference semantic color names so light and dark both follow from one change.",
+      "**Do** quote project figures exactly as they appear in the data files.",
+      "**Do** render article bodies with `prose prose-site`, which points the typography plugin at the semantic tokens; never add `prose-invert`."
+    ],
+    "donts": [
+      "**Don't** use gradient text, glow, particles, tiles or stat cards.",
+      "**Don't** use bordered or shadowed cards as page structure; use ledger rows.",
+      "**Don't** add drop shadows to page content; `box-shadow` is for 1px hairlines, plus the single popover shadow on overlays.",
+      "**Don't** fill surfaces or buttons with the accent blue.",
+      "**Don't** add uppercase, letter-spaced labels above headings.",
+      "**Don't** use `faint` for any text a visitor must read.",
+      "**Don't** add looping, scroll-triggered or decorative motion; hover feedback belongs only on interactive elements."
+    ]
+  }
+}

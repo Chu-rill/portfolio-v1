@@ -1,22 +1,15 @@
 import { useSearchParams } from "react-router-dom";
 import { Helmet } from "react-helmet-async";
-import { m } from "framer-motion";
 import { Navbar } from "../components/nav/Navbar";
+import { SkipLink } from "../components/common/SkipLink";
 import { Footer } from "../components/footer/Footer";
 import { Container } from "../components/common/Container";
-import { SectionHeader } from "../components/common/SectionHeader";
-import { ScrollToTop } from "../components/common/ScrollToTop";
-import { BlogCard } from "../components/blog/BlogCard";
+import { PostList } from "../components/blog/PostList";
 import { getAllPosts, getAllTags } from "../lib/blog";
 import profileData from "../data/profile.json";
 import type { Profile } from "../types";
 
 const profile = profileData as Profile;
-
-const stagger = {
-  initial: { opacity: 0 },
-  animate: { opacity: 1, transition: { staggerChildren: 0.08 } },
-};
 
 export function BlogIndex() {
   const [searchParams, setSearchParams] = useSearchParams();
@@ -28,85 +21,106 @@ export function BlogIndex() {
     ? posts.filter((post) => post.tags.includes(activeTag))
     : posts;
 
-  const selectTag = (tag: string | null) => {
-    setSearchParams(tag ? { tag } : {});
-  };
+  const selectTag = (tag: string | null) => setSearchParams(tag ? { tag } : {});
 
   const tagClass = (active: boolean) =>
-    `px-4 py-1.5 rounded-full text-sm font-medium transition-colors ${
+    `hit rounded-sm text-sm transition-colors ${
       active
-        ? "bg-brand-500 text-white"
-        : "bg-gray-100 text-gray-700 hover:bg-gray-200 dark:bg-gray-800 dark:text-gray-300 dark:hover:bg-gray-700"
+        ? "text-ink underline decoration-line-strong underline-offset-4"
+        : "text-muted hover:text-ink"
     }`;
+
+  const name = profile.name.trim();
 
   return (
     <>
       <Helmet>
-        <title>Blog - {profile.name.trim()}</title>
+        <title>Writing - {name}</title>
         <meta
           name="description"
-          content={`Articles and notes by ${profile.name.trim()}, ${profile.role}.`}
+          content={`Articles and notes by ${name}, ${profile.role}.`}
         />
         <meta property="og:type" content="website" />
-        <meta property="og:title" content={`Blog - ${profile.name.trim()}`} />
+        <meta property="og:title" content={`Writing - ${name}`} />
         <meta property="og:url" content={`${window.location.origin}/blog`} />
-        <meta property="og:image" content={`${window.location.origin}/og/blog.png`} />
+        <meta
+          property="og:image"
+          content={`${window.location.origin}/og/blog.png`}
+        />
         <meta name="twitter:card" content="summary_large_image" />
       </Helmet>
 
-      <div className="min-h-screen flex flex-col bg-white dark:bg-background-dark">
+      <div className="flex min-h-screen flex-col">
+        <SkipLink />
         <Navbar />
 
-        <main className="flex-1 pt-28 pb-24">
+        <main id="content" className="flex-1 pb-24 pt-28 sm:pt-36">
           <Container size="lg">
-            <SectionHeader
-              title="Blog"
-              subtitle="Notes on what I'm building, learning, and breaking."
-              center
-            />
+            <div className="grid gap-4 md:grid-cols-[10rem_1fr] md:gap-8">
+              <h1 className="text-[15px] font-medium text-ink md:leading-9">
+                Writing
+              </h1>
+              <div className="min-w-0">
+                <p className="max-w-[48ch] text-2xl font-semibold leading-snug tracking-[-0.02em] text-ink sm:text-3xl">
+                  Notes on what I'm building, learning, and breaking.
+                </p>
 
-            {tags.length > 0 && (
-              <div className="flex flex-wrap justify-center gap-2 mb-12">
-                <button onClick={() => selectTag(null)} className={tagClass(!activeTag)}>
-                  All
-                </button>
-                {tags.map((tag) => (
-                  <button
-                    key={tag}
-                    onClick={() => selectTag(tag)}
-                    className={tagClass(activeTag === tag)}
-                    aria-pressed={activeTag === tag}
+                {tags.length > 0 && (
+                  <div
+                    role="group"
+                    aria-label="Filter posts by topic"
+                    className="mt-8 flex flex-wrap gap-x-4 gap-y-2"
                   >
-                    {tag}
-                  </button>
-                ))}
+                    <button
+                      type="button"
+                      onClick={() => selectTag(null)}
+                      aria-pressed={!activeTag}
+                      className={tagClass(!activeTag)}
+                    >
+                      All
+                    </button>
+                    {tags.map((tag) => (
+                      <button
+                        key={tag}
+                        type="button"
+                        onClick={() => selectTag(tag)}
+                        aria-pressed={activeTag === tag}
+                        className={tagClass(activeTag === tag)}
+                      >
+                        {tag}
+                      </button>
+                    ))}
+                  </div>
+                )}
               </div>
-            )}
+            </div>
 
-            {visiblePosts.length > 0 ? (
-              <m.div
-                key={activeTag ?? "all"}
-                initial="initial"
-                animate="animate"
-                variants={stagger}
-                className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6"
-              >
-                {visiblePosts.map((post) => (
-                  <BlogCard key={post.slug} post={post} />
-                ))}
-              </m.div>
-            ) : (
-              <p className="text-center text-gray-500 dark:text-gray-400 py-16">
-                {activeTag
-                  ? `No posts tagged "${activeTag}" yet.`
-                  : "No posts yet — check back soon."}
-              </p>
-            )}
+            <div className="mt-10">
+              {visiblePosts.length > 0 ? (
+                <PostList posts={visiblePosts} showTags />
+              ) : (
+                <div className="border-y border-line py-12 md:pl-[calc(10rem+2rem)]">
+                  <p className="text-ink">
+                    {activeTag
+                      ? `No posts tagged “${activeTag}” yet.`
+                      : "No posts yet."}
+                  </p>
+                  {activeTag && (
+                    <button
+                      type="button"
+                      onClick={() => selectTag(null)}
+                      className="link mt-2 text-sm"
+                    >
+                      Show all posts
+                    </button>
+                  )}
+                </div>
+              )}
+            </div>
           </Container>
         </main>
 
         <Footer profile={profile} />
-        <ScrollToTop />
       </div>
     </>
   );

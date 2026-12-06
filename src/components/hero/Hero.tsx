@@ -1,178 +1,61 @@
-import { m } from "framer-motion";
-import {
-  ArrowDown,
-  Download,
-  Github,
-  Linkedin,
-  Mail,
-  ExternalLink,
-  Twitter,
-} from "lucide-react";
+import { ArrowUpRight } from "lucide-react";
 import { Container } from "../common/Container";
+import { CopyEmail } from "../common/CopyEmail";
 import type { Profile } from "../../types";
 
-interface HeroProps {
-  profile: Profile;
-}
-
-export function Hero({ profile }: HeroProps) {
-  const scrollToSection = (sectionId: string) => {
-    const element = document.getElementById(sectionId);
-    if (element) {
-      const offset = 80;
-      const top =
-        element.getBoundingClientRect().top + window.pageYOffset - offset;
-      window.scrollTo({ top, behavior: "smooth" });
-    }
-  };
-
-  const socialLinks = [
-    {
-      name: "GitHub",
-      url: profile.socials.github,
-      icon: Github,
-      color: "hover:text-gray-900 dark:hover:text-white",
-    },
-    {
-      name: "LinkedIn",
-      url: profile.socials.linkedin,
-      icon: Linkedin,
-      color: "hover:text-blue-600",
-    },
-    {
-      name: "X",
-      url: profile.socials.x,
-      icon: Twitter,
-      color: "hover:text-blue-400",
-    },
-    {
-      name: "Email",
-      url: `mailto:${profile.email}`,
-      icon: Mail,
-      color: "hover:text-red-500",
-    },
-  ].filter((link) => link.url);
-
+export function Hero({ profile }: { profile: Profile }) {
   return (
-    <section
-      id="hero"
-      className="min-h-screen flex items-center justify-center relative overflow-hidden"
-    >
-      <Container className="relative z-10 text-center">
-        <m.div
-          initial={{ opacity: 0, y: 30 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.8, ease: "easeOut" }}
-        >
-          {/* Greeting */}
-          <m.p
-            className="text-brand-500 dark:text-brand-400 font-medium text-lg mb-4 mt-16"
-            initial={{ opacity: 0 }}
-            animate={{ opacity: 1 }}
-            transition={{ delay: 0.2, duration: 0.6 }}
-          >
-            Hi, I'm
-          </m.p>
+    <section id="top" aria-labelledby="hero-title" className="pt-28 pb-16 sm:pt-36 sm:pb-24">
+      <Container size="lg">
+        <div className="grid gap-8 sm:grid-cols-[auto_1fr] sm:gap-10">
+          {profile.image && (
+            <img
+              src={profile.image}
+              alt={`Portrait of ${profile.name}`}
+              width={128}
+              height={128}
+              fetchPriority="high"
+              className="rise [--i:0] h-20 w-20 rounded-lg object-cover object-top ring-1 ring-line sm:mt-2 sm:h-32 sm:w-32"
+            />
+          )}
 
-          {/* Name */}
-          <m.h1
-            className="text-4xl sm:text-6xl lg:text-7xl font-bold mb-6"
-            initial={{ opacity: 0, y: 20 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ delay: 0.3, duration: 0.8 }}
-          >
-            <span className="text-gradient">{profile.name}</span>
-          </m.h1>
-
-          {/* Role */}
-          <m.h2
-            className="text-xl sm:text-2xl lg:text-3xl font-semibold text-gray-600 dark:text-gray-300 mb-8"
-            initial={{ opacity: 0, y: 20 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ delay: 0.4, duration: 0.8 }}
-          >
-            {profile.role}
-          </m.h2>
-
-          {/* Tagline */}
-          <m.p
-            className="text-lg sm:text-xl text-gray-600 dark:text-gray-300 max-w-3xl mx-auto mb-12 leading-relaxed"
-            initial={{ opacity: 0, y: 20 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ delay: 0.5, duration: 0.8 }}
-          >
-            {profile.tagline}
-          </m.p>
-
-          {/* CTA Buttons */}
-          <m.div
-            className="flex flex-col sm:flex-row items-center justify-center gap-4 mb-16"
-            initial={{ opacity: 0, y: 20 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ delay: 0.6, duration: 0.8 }}
-          >
-            <button
-              onClick={() => scrollToSection("projects")}
-              className="btn-primary group inline-flex items-center"
+          <div className="max-w-3xl">
+            <h1
+              id="hero-title"
+              className="rise [--i:1] text-[min(2.5rem,calc(1rem+7vw))] [overflow-wrap:break-word] font-semibold leading-[1.04] tracking-[-0.035em] text-ink sm:text-6xl"
             >
-              View Projects
-              <ExternalLink className="ml-2 h-4 w-4 group-hover:translate-x-1 transition-transform" />
-            </button>
+              Backend engineer building real‑time systems.
+            </h1>
+            <p className="rise [--i:2] mt-5 max-w-[56ch] text-lg leading-relaxed text-muted">
+              I'm {profile.name}. I build APIs, data layers and live messaging with NestJS,
+              PostgreSQL, Redis, WebSockets and WebRTC. Based in {profile.location}.
+            </p>
 
-            <button
-              onClick={() => scrollToSection("contact")}
-              className="btn-secondary inline-flex items-center"
-            >
-              Get In Touch
-              <Mail className="ml-2 h-4 w-4" />
-            </button>
-
-            {profile.resume && (
+            <div className="rise [--i:3] mt-8 flex flex-wrap items-center gap-3">
+              {profile.resume && (
+                <a
+                  id="hero-resume"
+                  href={profile.resume}
+                  target="_blank"
+                  rel="noopener"
+                  className="btn-primary"
+                >
+                  Resume (PDF)
+                  <ArrowUpRight className="h-4 w-4" aria-hidden="true" />
+                  <span className="sr-only">, opens in a new tab</span>
+                </a>
+              )}
+              <CopyEmail email={profile.email} targetId="hero-email" />
               <a
-                href={profile.resume}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="btn-secondary inline-flex items-center"
+                id="hero-email"
+                href={`mailto:${profile.email}`}
+                className="ml-1 text-sm text-muted [overflow-wrap:anywhere] transition-colors hover:text-ink"
               >
-                Download CV
-                <Download className="ml-2 h-4 w-4" />
+                {profile.email}
               </a>
-            )}
-          </m.div>
-
-          {/* Social Links */}
-          <m.div
-            className="flex items-center justify-center space-x-6 mb-16"
-            initial={{ opacity: 0, y: 20 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ delay: 0.7, duration: 0.8 }}
-          >
-            {socialLinks.map((social) => (
-              <a
-                key={social.name}
-                href={social.url}
-                target={social.name !== "Email" ? "_blank" : "_self"}
-                rel="noopener noreferrer"
-                className={`text-gray-500 dark:text-gray-400 ${social.color} transition-colors duration-200 transform hover:scale-110`}
-                aria-label={social.name}
-              >
-                <social.icon className="h-6 w-6" />
-              </a>
-            ))}
-          </m.div>
-
-          {/* Scroll indicator */}
-          <m.button
-            onClick={() => scrollToSection("about")}
-            className="text-gray-400 dark:text-gray-500 hover:text-brand-500 dark:hover:text-brand-400 transition-colors animate-bounce"
-            initial={{ opacity: 0 }}
-            animate={{ opacity: 1 }}
-            transition={{ delay: 1.2, duration: 0.6 }}
-            aria-label="Scroll to about section"
-          >
-            <ArrowDown className="h-6 w-6 mx-auto" />
-          </m.button>
-        </m.div>
+            </div>
+          </div>
+        </div>
       </Container>
     </section>
   );

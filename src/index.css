@@ -1,105 +1,278 @@
 @import "tailwindcss";
 @plugin "@tailwindcss/typography";
 
-/* Theme overrides (v4 way) */
-@theme {
-  --color-brand-50: #ebf4ff;
-  --color-brand-100: #dbeafe;
-  --color-brand-400: #93c5fd;
-  --color-brand-500: #60a5fa;
-  --color-brand-600: #3b82f6;
-  --color-brand-700: #2563eb;
-
-  --color-background-dark: #0b0f14;
-  --color-surface-dark: #0f172a;
-
-  --font-sans: "Inter Variable", Inter, system-ui, sans-serif;
-}
-
 /* Enable dark mode variant for Tailwind v4 */
 @variant dark (.dark &);
 
-/* Base styles */
+/*
+  Semantic tokens. Light and dark swap underneath one set of names, so
+  components say what a colour is for (canvas, ink, muted, line, accent)
+  instead of picking a shade per theme.
+*/
+:root {
+  --canvas: #ffffff;
+  --wash: #f6f7f8;
+  --ink: #111317;
+  --muted: #5b616b; /* 6.3:1 on canvas */
+  --faint: #8a9099; /* rules, icons, never body text */
+  --line: #e6e8eb;
+  --line-strong: #d3d6db;
+  --hover: #eef0f2; /* hover fill for rows, nav links and icon buttons */
+  --accent: #c2410c; /* signal orange, 5.2:1 on canvas, 4.5:1 on hover */
+  --accent-strong: #9a3412;
+  --on-ink: #ffffff;
+  --selection: #fde3d3;
+  color-scheme: light;
+}
+
+.dark {
+  --canvas: #0b0c0e;
+  --wash: #131518;
+  --ink: #ededef;
+  --muted: #9ca3ad; /* 7.6:1 on canvas */
+  --faint: #5d636c;
+  --line: #22252a;
+  --line-strong: #30343a;
+  --hover: #1a1d21;
+  --accent: #ff8a4c; /* signal orange, 8.4:1 on canvas, 7.2:1 on hover */
+  --accent-strong: #ffb088;
+  --on-ink: #0b0c0e;
+  --selection: #4a2412;
+  color-scheme: dark;
+}
+
+@theme inline {
+  --color-canvas: var(--canvas);
+  --color-wash: var(--wash);
+  --color-ink: var(--ink);
+  --color-muted: var(--muted);
+  --color-faint: var(--faint);
+  --color-line: var(--line);
+  --color-line-strong: var(--line-strong);
+  --color-hover: var(--hover);
+  --color-accent: var(--accent);
+  --color-accent-strong: var(--accent-strong);
+  --color-on-ink: var(--on-ink);
+}
+
+@theme {
+  --font-sans: "Geist Variable", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --font-mono: "Geist Mono Variable", ui-monospace, "SF Mono", Menlo, monospace;
+}
+
 @layer base {
   html {
+    /* Reserve the scrollbar's width on every page, so short and long pages line up. */
+    scrollbar-gutter: stable;
     scroll-behavior: smooth;
+    scroll-padding-top: 5rem;
+    -webkit-text-size-adjust: 100%;
   }
 
   body {
-    @apply font-sans antialiased;
-    @apply bg-white dark:bg-background-dark;
-    @apply text-gray-900 dark:text-gray-100;
-    @apply transition-colors duration-300;
-    @apply m-0;
+    @apply m-0 font-sans antialiased;
+    background: var(--canvas);
+    color: var(--ink);
+    font-feature-settings: "ss01", "cv11";
+    text-rendering: optimizeLegibility;
   }
 
-  /* Prevent flash of wrong theme */
-  .dark body {
-    @apply bg-background-dark text-gray-100;
+  h1,
+  h2,
+  h3 {
+    text-wrap: balance;
+  }
+
+  p,
+  li {
+    text-wrap: pretty;
+  }
+
+  ::selection {
+    background: var(--selection);
+    color: var(--ink);
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--accent);
+    outline-offset: 3px;
+    border-radius: 4px;
+  }
+
+  a {
+    text-underline-offset: 0.2em;
+    text-decoration-thickness: 1px;
+  }
+
+  .tabular {
+    font-variant-numeric: tabular-nums;
   }
 }
 
-/* Components */
 @layer components {
-  .glass-nav {
-    @apply backdrop-blur-md bg-white/80 dark:bg-background-dark/80;
-    @apply border-b border-gray-200/20 dark:border-gray-800/20;
-  }
-
+  /* Primary action: ink plate. Secondary: hairline outline. */
   .btn-primary {
-    @apply bg-brand-500 hover:bg-brand-600 text-white;
-    @apply px-6 py-3 rounded-lg font-medium;
-    @apply transition-all duration-200 transform hover:scale-105;
-    @apply focus:outline-none focus:ring-2 focus:ring-brand-500 focus:ring-offset-2;
+    @apply inline-flex items-center gap-2 rounded-md px-4 py-2.5 text-sm font-medium;
+    background: var(--ink);
+    color: var(--on-ink);
+    transition: opacity 150ms ease-out;
+  }
+  .btn-primary:hover {
+    opacity: 0.86;
   }
 
   .btn-secondary {
-    @apply border border-gray-300 dark:border-gray-600;
-    @apply text-gray-700 dark:text-gray-300;
-    @apply hover:bg-gray-50 dark:hover:bg-gray-800;
-    @apply px-6 py-3 rounded-lg font-medium;
-    @apply transition-all duration-200;
-    @apply focus:outline-none focus:ring-2 focus:ring-brand-500 focus:ring-offset-2;
+    @apply inline-flex items-center gap-2 rounded-md px-4 py-2.5 text-sm font-medium;
+    color: var(--ink);
+    box-shadow: inset 0 0 0 1px var(--line-strong);
+    transition: background-color 150ms ease-out;
+  }
+  .btn-secondary:hover {
+    background: var(--hover);
   }
 
-  .card {
-    @apply bg-white dark:bg-surface-dark;
-    @apply border border-gray-200 dark:border-gray-800;
-    @apply rounded-xl shadow-sm;
-    @apply transition-all duration-300;
+  /* Inline text link in body copy. */
+  .link {
+    color: var(--accent);
+    text-decoration: underline;
+    text-decoration-color: color-mix(in srgb, var(--accent) 35%, transparent);
+    transition: text-decoration-color 150ms ease-out;
+  }
+  .link:hover {
+    text-decoration-color: var(--accent);
   }
 
-  .card:hover {
-    @apply shadow-lg transform -translate-y-1;
-  }
-}
-
-/* Utilities */
-@layer utilities {
-  .text-gradient {
-    @apply bg-gradient-to-r from-brand-500 to-purple-600;
-    @apply bg-clip-text text-transparent;
-  }
-
-  .animate-fade-in-up {
-    animation: fadeInUp 0.6s ease-out forwards;
-  }
-
-  @keyframes fadeInUp {
-    from {
-      opacity: 0;
-      transform: translateY(30px);
-    }
-    to {
-      opacity: 1;
-      transform: translateY(0);
-    }
+  /* Popover surface (share menu): canvas plate, hairline, soft offset shadow. */
+  .popover {
+    background: var(--canvas);
+    box-shadow:
+      0 0 0 1px var(--line),
+      0 12px 32px -12px rgb(0 0 0 / 0.18);
+    @apply rounded-lg;
   }
 }
 
-/* Accessibility improvements */
+/*
+  Touch: text links are 18-20px tall. On coarse pointers, extend the hit area
+  with an invisible box so it reaches ~44px without moving anything.
+*/
+@media (pointer: coarse) {
+  .link,
+  .hit {
+    position: relative;
+  }
+  .link::after,
+  .hit::after {
+    content: "";
+    position: absolute;
+    inset: -12px -8px;
+  }
+}
+
+/* The one authored entrance: hero children rise 6px, 60ms apart. */
+@keyframes rise {
+  from {
+    opacity: 0;
+    transform: translateY(6px);
+  }
+}
+.rise {
+  animation: rise 600ms cubic-bezier(0.16, 1, 0.3, 1) both;
+  animation-delay: calc(var(--i, 0) * 60ms + 50ms);
+}
+
+/* Popovers fade in from 4px; no exit animation. */
+@keyframes pop {
+  from {
+    opacity: 0;
+    transform: translateY(var(--pop-from, -4px));
+  }
+}
+.pop {
+  animation: pop 150ms ease-out both;
+}
+
+/*
+  Article body. Typography plugin colours are pointed at the semantic tokens,
+  so one rule serves both themes (no prose-invert).
+*/
+.prose-site {
+  overflow-wrap: break-word;
+  --tw-prose-body: var(--ink);
+  --tw-prose-headings: var(--ink);
+  --tw-prose-lead: var(--muted);
+  --tw-prose-links: var(--accent);
+  --tw-prose-bold: var(--ink);
+  --tw-prose-counters: var(--muted);
+  --tw-prose-bullets: var(--faint);
+  --tw-prose-hr: var(--line);
+  --tw-prose-quotes: var(--ink);
+  --tw-prose-quote-borders: var(--line-strong);
+  --tw-prose-captions: var(--muted);
+  --tw-prose-code: var(--ink);
+  --tw-prose-th-borders: var(--line-strong);
+  --tw-prose-td-borders: var(--line);
+}
+/* Article rhythm: 18px text, 1.7 leading at a ~70ch measure. Headings use the
+   site's title step and sit closer to the text they introduce than to the text above. */
+.prose-site.prose-lg {
+  line-height: 1.7;
+}
+.prose-site :where(h1, h2, h3, h4) {
+  font-weight: 600;
+  color: var(--ink);
+}
+.prose-site :where(h2) {
+  font-size: 1.5rem;
+  line-height: 1.33;
+  letter-spacing: -0.02em;
+  margin-top: 2.25em;
+  margin-bottom: 0.6em;
+}
+.prose-site :where(h3) {
+  font-size: 1.125rem;
+  line-height: 1.5;
+  letter-spacing: -0.01em;
+  margin-top: 2em;
+  margin-bottom: 0.5em;
+}
+.prose-site :where(h2 + *, h3 + *) {
+  margin-top: 0;
+}
+/* Code blocks: one 14px mono size; the plugin would shrink it a second time. */
+.prose-site :where(pre code) {
+  font-size: inherit;
+  line-height: 1.7;
+}
+.prose-site :where(a) {
+  font-weight: inherit;
+  text-decoration-color: color-mix(in srgb, var(--accent) 35%, transparent);
+  transition: text-decoration-color 150ms ease-out;
+}
+.prose-site :where(a):hover {
+  text-decoration-color: var(--accent);
+}
+.prose-site :where(:not(pre) > code) {
+  font-weight: 500;
+  font-size: 0.875em;
+  background: var(--wash);
+  box-shadow: inset 0 0 0 1px var(--line);
+  border-radius: 4px;
+  padding: 0.1em 0.35em;
+}
+.prose-site :where(:not(pre) > code)::before,
+.prose-site :where(:not(pre) > code)::after {
+  content: none;
+}
+.prose-site :where(img) {
+  border-radius: 8px;
+  box-shadow: 0 0 0 1px var(--line);
+}
+
 @media (prefers-reduced-motion: reduce) {
-  * {
+  *,
+  *::before,
+  *::after {
     animation-duration: 0.01ms !important;
     animation-iteration-count: 1 !important;
     transition-duration: 0.01ms !important;
@@ -108,30 +281,10 @@
   html {
     scroll-behavior: auto;
   }
-}
 
-/* Focus styles */
-.focus-visible {
-  @apply outline-none ring-2 ring-brand-500 ring-offset-2 ring-offset-white dark:ring-offset-background-dark;
-}
-
-/* Mobile-specific improvements */
-@media (max-width: 768px) {
-  /* Ensure sections are always visible on mobile */
-  section {
-    min-height: auto !important;
-    display: block !important;
-    visibility: visible !important;
-  }
-  
-  /* Better mobile spacing */
-  .container {
-    padding-left: 1rem !important;
-    padding-right: 1rem !important;
-  }
-  
-  /* Ensure grids work on mobile */
-  .grid {
-    display: grid !important;
+  /* Entrances start where they end: no delay, no movement. */
+  .rise,
+  .pop {
+    animation: none;
   }
 }

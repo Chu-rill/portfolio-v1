@@ -17,7 +17,11 @@ import { fileURLToPath } from "node:url";
 import type { Plugin } from "vite";
 import satori from "satori";
 import { Resvg } from "@resvg/resvg-js";
-import { parsePost, previewImagePath } from "../src/lib/parsePost";
+import {
+  formatShortDate,
+  parsePost,
+  previewImagePath,
+} from "../src/lib/parsePost";
 import type { BlogPost, Profile } from "../src/types";
 
 const require = createRequire(import.meta.url);
@@ -25,7 +29,9 @@ const root = fileURLToPath(new URL("..", import.meta.url));
 const postsDir = path.join(root, "src/content/blog");
 
 function loadProfile(): Profile {
-  return JSON.parse(fs.readFileSync(path.join(root, "src/data/profile.json"), "utf8"));
+  return JSON.parse(
+    fs.readFileSync(path.join(root, "src/data/profile.json"), "utf8"),
+  );
 }
 
 function loadPosts(includeDrafts: boolean): BlogPost[] {
@@ -33,7 +39,10 @@ function loadPosts(includeDrafts: boolean): BlogPost[] {
     .readdirSync(postsDir)
     .filter((file) => file.endsWith(".md"))
     .map((file) =>
-      parsePost(file.replace(/\.md$/, ""), fs.readFileSync(path.join(postsDir, file), "utf8")),
+      parsePost(
+        file.replace(/\.md$/, ""),
+        fs.readFileSync(path.join(postsDir, file), "utf8"),
+      ),
     )
     .filter((post) => includeDrafts || !post.draft);
 }
@@ -49,6 +58,9 @@ function siteUrl(): string {
   return url.replace(/\/$/, "");
 }
 
+/** "example.com" for the preview card's bottom row; empty when no site URL is known. */
+const siteHost = (site: string) => (site ? new URL(site).host : "");
+
 const escapeHtml = (value: string) =>
   value
     .replace(/&/g, "&amp;")
@@ -61,31 +73,67 @@ const escapeHtml = (value: string) =>
 // ---------------------------------------------------------------------------
 
 type Node = { type: string; props: Record<string, unknown> };
-const h = (style: Record<string, unknown>, ...children: (Node | string)[]): Node => ({
+const h = (
+  style: Record<string, unknown>,
+  ...children: (Node | string)[]
+): Node => ({
   type: "div",
   props: { style: { display: "flex", ...style }, children },
 });
 
-let fonts: { name: string; data: Buffer; weight: 400 | 700 | 800; style: "normal" }[] | null =
-  null;
+// Geist and Geist Mono, the site's own faces. Satori needs static (non-variable)
+// WOFF files, so these come from @fontsource/geist rather than the variable
+// packages the app loads.
+type FontEntry = {
+  name: string;
+  data: Buffer;
+  weight: 400 | 500 | 600;
+  style: "normal";
+};
+let fonts: FontEntry[] | null = null;
 function loadFonts() {
-  fonts ??= ([400, 700, 800] as const).map((weight) => ({
-    name: "Inter",
-    weight,
-    style: "normal" as const,
-    data: fs.readFileSync(
-      require.resolve(`@fontsource/inter/files/inter-latin-${weight}-normal.woff`),
-    ),
-  }));
+  const file = (pkg: string, weight: number) =>
+    fs.readFileSync(
+      require.resolve(
+        `@fontsource/${pkg}/files/${pkg}-latin-${weight}-normal.woff`,
+      ),
+    );
+  fonts ??= [
+    ...([400, 500, 600] as const).map((weight) => ({
+      name: "Geist",
+      weight,
+      style: "normal" as const,
+      data: file("geist", weight),
+    })),
+    {
+      name: "Geist Mono",
+      weight: 400,
+      style: "normal",
+      data: file("geist-mono", 400),
+    },
+  ];
   return fonts;
 }
 
+// The site's dark tokens (src/index.css), so a shared link looks like the page it opens.
+const color = {
+  canvas: "#0b0c0e",
+  ink: "#ededef",
+  muted: "#9ca3ad",
+  line: "#22252a",
+  accent: "#ff8a4c",
+};
+
 interface Card {
-  eyebrow: string;
+  /** Section of the site, shown beside the name: "Writing". */
+  section: string;
   title: string;
   description: string;
+  /** Date, reading time, topics: set in mono, like the site's data. */
   meta: string[];
   author: string;
+  /** Site address shown in the bottom row. */
+  host: string;
 }
 
 export async function renderPreviewImage(card: Card): Promise<Buffer> {
@@ -96,37 +144,29 @@ export async function renderPreviewImage(card: Card): Promise<Buffer> {
       position: "absolute",
       top: 72,
       right: 80,
-      bottom: 72,
+      bottom: 64,
       left: 80,
       flexDirection: "column",
       justifyContent: "space-between",
     },
     h(
-      { alignItems: "center", gap: 20, fontSize: 28, color: "#9ca3af" },
+      { alignItems: "center", gap: 16, fontSize: 28 },
       h(
-        {
-          width: 56,
-          height: 56,
-          borderRadius: 14,
-          alignItems: "center",
-          justifyContent: "center",
-          fontWeight: 800,
-          fontSize: 24,
-          color: "#ffffff",
-          backgroundImage: "linear-gradient(135deg, #60a5fa, #9333ea)",
-        },
-        "CD",
+        { fontWeight: 600, color: color.ink, letterSpacing: -0.3 },
+        card.author,
       ),
-      card.eyebrow,
+      h({ width: 1, height: 26, backgroundColor: color.line }),
+      h({ color: color.muted }, card.section),
     ),
     h(
       { flexDirection: "column", gap: 24 },
       h(
         {
-          fontSize: card.title.length > 60 ? 56 : 68,
-          fontWeight: 800,
-          lineHeight: 1.1,
-          letterSpacing: -1.5,
+          fontSize: card.title.length > 60 ? 56 : 66,
+          fontWeight: 600,
+          lineHeight: 1.08,
+          letterSpacing: card.title.length > 60 ? -1.7 : -2,
+          color: color.ink,
           display: "block",
           lineClamp: 3,
         },
@@ -134,28 +174,29 @@ export async function renderPreviewImage(card: Card): Promise<Buffer> {
       ),
       card.description
         ? h(
-            { fontSize: 30, color: "#9ca3af", lineHeight: 1.4, display: "block", lineClamp: 2 },
+            {
+              fontSize: 30,
+              color: color.muted,
+              lineHeight: 1.4,
+              display: "block",
+              lineClamp: 2,
+            },
             card.description,
           )
         : "",
     ),
     h(
-      { alignItems: "center", justifyContent: "space-between", fontSize: 26 },
-      h({ fontWeight: 700 }, card.author),
-      h(
-        { gap: 12, color: "#d1d5db" },
-        ...card.meta.map((item) =>
-          h(
-            {
-              padding: "8px 20px",
-              borderRadius: 999,
-              backgroundColor: "rgba(255,255,255,0.08)",
-              border: "1px solid rgba(255,255,255,0.12)",
-            },
-            item,
-          ),
-        ),
-      ),
+      {
+        alignItems: "center",
+        justifyContent: "space-between",
+        paddingTop: 28,
+        borderTop: `1px solid ${color.line}`,
+        fontFamily: "Geist Mono",
+        fontSize: 22,
+        color: color.muted,
+      },
+      h({}, card.meta.join("  ·  ")),
+      card.host ? h({ color: color.accent }, card.host) : "",
     ),
   );
 
@@ -164,11 +205,9 @@ export async function renderPreviewImage(card: Card): Promise<Buffer> {
       width: 1200,
       height: 630,
       position: "relative",
-      fontFamily: "Inter",
-      color: "#f9fafb",
-      backgroundColor: "#0b0f14",
-      backgroundImage:
-        "radial-gradient(circle at 85% 10%, rgba(96,165,250,0.28), transparent 45%), radial-gradient(circle at 10% 95%, rgba(168,85,247,0.25), transparent 45%)",
+      fontFamily: "Geist",
+      color: color.ink,
+      backgroundColor: color.canvas,
     },
     content,
   );
@@ -178,28 +217,34 @@ export async function renderPreviewImage(card: Card): Promise<Buffer> {
     height: 630,
     fonts: loadFonts(),
   });
-  return new Resvg(svg, { fitTo: { mode: "width", value: 1200 } }).render().asPng();
+  return new Resvg(svg, { fitTo: { mode: "width", value: 1200 } })
+    .render()
+    .asPng();
 }
 
-function postCard(post: BlogPost, profile: Profile): Card {
-  const author = profile.name.trim();
+function postCard(post: BlogPost, profile: Profile, host: string): Card {
   return {
-    eyebrow: `${author.split(" ")[0]}'s Blog`,
+    section: "Writing",
     title: post.title,
     description: post.description,
-    meta: [`${post.readingTime} min read`, ...post.tags.slice(0, 2)],
-    author,
+    meta: [
+      formatShortDate(post.date),
+      `${post.readingTime} min read`,
+      ...post.tags.slice(0, 2),
+    ].filter(Boolean),
+    author: profile.name.trim(),
+    host,
   };
 }
 
-function blogCard(profile: Profile): Card {
-  const author = profile.name.trim();
+function blogCard(profile: Profile, host: string): Card {
   return {
-    eyebrow: `${author.split(" ")[0]}'s Blog`,
+    section: "Writing",
     title: "Notes on what I'm building, learning, and breaking.",
     description: profile.role,
     meta: [],
-    author,
+    author: profile.name.trim(),
+    host,
   };
 }
 
@@ -246,7 +291,10 @@ function withMeta(template: string, page: PageMeta, profile: Profile): string {
   ].join("\n");
 
   return template
-    .replace(/<title>[\s\S]*?<\/title>/, `<title>${escapeHtml(page.title)} - ${escapeHtml(profile.name.trim())}</title>`)
+    .replace(
+      /<title>[\s\S]*?<\/title>/,
+      `<title>${escapeHtml(page.title)} - ${escapeHtml(profile.name.trim())}</title>`,
+    )
     .replace(
       /<meta\s+name="description"[\s\S]*?\/>/,
       `<meta name="description" content="${escapeHtml(page.description)}" data-rh="true" />`,
@@ -277,7 +325,11 @@ export function blogPreviews(): Plugin {
         try {
           const profile = loadProfile();
           const post = loadPosts(true).find((p) => p.slug === match[1]);
-          const card = match[1] === "blog" ? blogCard(profile) : post && postCard(post, profile);
+          const host = req.headers.host ?? "localhost";
+          const card =
+            match[1] === "blog"
+              ? blogCard(profile, host)
+              : post && postCard(post, profile, host);
           if (!card) return next();
           res.setHeader("Content-Type", "image/png");
           res.end(await renderPreviewImage(card));
@@ -315,7 +367,7 @@ export function blogPreviews(): Plugin {
         if (image.startsWith("/og/")) {
           fs.writeFileSync(
             path.join(outDir, "og", `${post.slug}.png`),
-            await renderPreviewImage(postCard(post, profile)),
+            await renderPreviewImage(postCard(post, profile, siteHost(site))),
           );
         }
         if (image.startsWith("/")) image = site + image;
@@ -339,7 +391,10 @@ export function blogPreviews(): Plugin {
       }
 
       // The /blog listing gets its own preview too.
-      fs.writeFileSync(path.join(outDir, "og", "blog.png"), await renderPreviewImage(blogCard(profile)));
+      fs.writeFileSync(
+        path.join(outDir, "og", "blog.png"),
+        await renderPreviewImage(blogCard(profile, siteHost(site))),
+      );
       write(
         path.join(outDir, "blog", "index.html"),
         withMeta(
@@ -355,7 +410,9 @@ export function blogPreviews(): Plugin {
         ),
       );
 
-      this.info?.(`blog-previews: wrote link previews for ${posts.length} post(s)`);
+      this.info?.(
+        `blog-previews: wrote link previews for ${posts.length} post(s)`,
+      );
     },
   };
 }

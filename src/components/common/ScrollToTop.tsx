@@ -1,42 +1,39 @@
-import { useState, useEffect } from "react";
-import { m, AnimatePresence } from "framer-motion";
-import { ChevronUp } from "lucide-react";
+import { useEffect, useState } from "react";
+import { ArrowUp } from "lucide-react";
+import { scrollBehavior } from "../../lib/scroll";
 
+/** Back-to-top control for long reads. Appears after the first screen. */
 export function ScrollToTop() {
-  const [isVisible, setIsVisible] = useState(false);
+  const [visible, setVisible] = useState(false);
 
   useEffect(() => {
-    const toggleVisibility = () => {
-      setIsVisible(window.scrollY > 500);
+    let frame = 0;
+    const measure = () => {
+      frame = 0;
+      setVisible(window.scrollY > 600);
     };
-
-    window.addEventListener("scroll", toggleVisibility, { passive: true });
-    return () => window.removeEventListener("scroll", toggleVisibility);
+    const onScroll = () => {
+      if (!frame) frame = requestAnimationFrame(measure);
+    };
+    window.addEventListener("scroll", onScroll, { passive: true });
+    return () => {
+      window.removeEventListener("scroll", onScroll);
+      cancelAnimationFrame(frame);
+    };
   }, []);
 
-  const scrollToTop = () => {
-    window.scrollTo({
-      top: 0,
-      behavior: "smooth",
-    });
-  };
-
   return (
-    <AnimatePresence>
-      {isVisible && (
-        <m.button
-          initial={{ opacity: 0, scale: 0.8, y: 20 }}
-          animate={{ opacity: 1, scale: 1, y: 0 }}
-          exit={{ opacity: 0, scale: 0.8, y: 20 }}
-          whileHover={{ scale: 1.1 }}
-          whileTap={{ scale: 0.9 }}
-          onClick={scrollToTop}
-          className="fixed bottom-8 right-8 z-50 p-3 rounded-full bg-gradient-to-br from-brand-500 to-brand-600 text-white shadow-2xl shadow-brand-500/30 hover:shadow-brand-500/50 transition-all duration-300 group"
-          aria-label="Scroll to top"
-        >
-          <ChevronUp className="w-6 h-6 group-hover:-translate-y-1 transition-transform" />
-        </m.button>
-      )}
-    </AnimatePresence>
+    <button
+      type="button"
+      onClick={() => window.scrollTo({ top: 0, behavior: scrollBehavior() })}
+      aria-label="Back to top"
+      tabIndex={visible ? 0 : -1}
+      aria-hidden={!visible}
+      className={`popover fixed bottom-6 right-6 z-40 grid h-11 w-11 place-items-center text-muted transition-[opacity,transform,color] duration-200 ease-out hover:text-ink ${
+        visible ? "opacity-100" : "pointer-events-none translate-y-2 opacity-0"
+      }`}
+    >
+      <ArrowUp className="h-4 w-4" aria-hidden="true" />
+    </button>
   );
 }

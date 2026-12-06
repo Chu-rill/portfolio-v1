@@ -2,16 +2,14 @@ import { useEffect } from "react";
 import { useLocation } from "react-router-dom";
 import { Helmet } from "react-helmet-async";
 import { Navbar } from "../components/nav/Navbar";
+import { SkipLink } from "../components/common/SkipLink";
 import { Hero } from "../components/hero/Hero";
-import { AboutSection } from "../components/about/AboutSection";
-import { ProjectsGrid } from "../components/projects/ProjectsGrid";
-import { TechSection } from "../components/tech/TechSection";
+import { Work } from "../components/projects/Work";
 import { ExperienceSection } from "../components/experience/ExperienceSection";
-import { ContactForm } from "../components/contact/ContactForm";
-import { Footer } from "../components/footer/Footer";
-import { ScrollToTop } from "../components/common/ScrollToTop";
-import { ParticleBackground } from "../components/common/ParticleBackground";
 import { BlogPreview } from "../components/blog/BlogPreview";
+import { Stack } from "../components/tech/Stack";
+import { Contact } from "../components/contact/Contact";
+import { Footer } from "../components/footer/Footer";
 import { scrollToId } from "../lib/scroll";
 import { getAllPosts } from "../lib/blog";
 
@@ -19,24 +17,29 @@ import { getAllPosts } from "../lib/blog";
 import profileData from "../data/profile.json";
 import projectsData from "../data/projects.json";
 import experienceData from "../data/experience.json";
-import skillsData from "../data/skills.json";
 
 // Import types
-import type {
-  Profile,
-  Project,
-  Experience,
-  Skill,
-} from "../types";
+import type { Profile, Project, Experience } from "../types";
 
 const profile = profileData as Profile;
 const projects = projectsData as Project[];
 const experiences = experienceData as Experience[];
-const skills = skillsData as Skill[];
 const latestPosts = getAllPosts().slice(0, 3);
+
+// Banter leads; three backend-heavy projects follow (order as listed here).
+const lead = projects.find((p) => p.id === "banter")!;
+const others = ["recapify", "innkeeperpro", "storynest"]
+  .map((id) => projects.find((p) => p.id === id))
+  .filter((p): p is Project => Boolean(p));
+const leadPost = getAllPosts().find((p) => p.slug === "webRTC");
 
 export function Home() {
   const { hash } = useLocation();
+  // Link previews need an absolute URL and a full-size image.
+  const sharePath = profile.shareImage ?? profile.image;
+  const shareImage = sharePath
+    ? new URL(sharePath, window.location.origin).href
+    : undefined;
 
   // Arriving from another page via /#section: jump to that section once rendered.
   useEffect(() => {
@@ -54,7 +57,7 @@ export function Home() {
         <meta name="description" content={profile.tagline} />
         <meta
           name="keywords"
-          content={`${profile.name}, ${profile.role}, Engineer, portfolio, React, TypeScript, ${profile.location}`}
+          content={`${profile.name}, ${profile.role}, backend, real-time, NestJS, PostgreSQL, Redis, WebSockets, WebRTC, ${profile.location}`}
         />
 
         {/* Open Graph */}
@@ -68,7 +71,7 @@ export function Home() {
           property="og:url"
           content={typeof window !== "undefined" ? window.location.href : ""}
         />
-        {profile.image && <meta property="og:image" content={profile.image} />}
+        {shareImage && <meta property="og:image" content={shareImage} />}
 
         {/* Twitter Card */}
         <meta name="twitter:card" content="summary_large_image" />
@@ -77,13 +80,22 @@ export function Home() {
           content={`${profile.name} - ${profile.role}`}
         />
         <meta name="twitter:description" content={profile.tagline} />
-        {profile.image && <meta name="twitter:image" content={profile.image} />}
+        {shareImage && <meta name="twitter:image" content={shareImage} />}
 
         {/* Additional SEO */}
         <meta name="author" content={profile.name} />
         <meta name="robots" content="index, follow" />
         <meta name="language" content="EN" />
-        <meta name="theme-color" content="#60A5FA" />
+        <meta
+          name="theme-color"
+          media="(prefers-color-scheme: light)"
+          content="#ffffff"
+        />
+        <meta
+          name="theme-color"
+          media="(prefers-color-scheme: dark)"
+          content="#0b0c0e"
+        />
 
         {/* Structured Data */}
         <script type="application/ld+json">
@@ -111,26 +123,25 @@ export function Home() {
         </script>
       </Helmet>
 
-      {/* isolate: the fixed particle layer stacks above this background but below the content */}
-      <div className="relative isolate min-h-screen bg-white dark:bg-background-dark">
-        <ParticleBackground />
+      <div className="min-h-screen bg-canvas">
+        <SkipLink to="projects" label="Skip to projects" />
         <Navbar />
-
-        <main className="relative z-10">
+        <main>
           <Hero profile={profile} />
-          <AboutSection profile={profile} />
-          <ProjectsGrid projects={projects} />
-          <TechSection skills={skills} />
+          <Work
+            lead={lead}
+            others={others}
+            leadPostSlug={leadPost?.slug}
+            leadPostTitle={
+              leadPost ? "Write-up: TURN and STUN servers in WebRTC" : undefined
+            }
+          />
           <ExperienceSection experiences={experiences} />
-          {/* <CertificationsSection certifications={certifications} /> */}
           <BlogPreview posts={latestPosts} />
-          <ContactForm profile={profile} />
+          <Stack />
+          <Contact profile={profile} />
         </main>
-
-        <div className="relative z-10">
-          <Footer profile={profile} />
-        </div>
-        <ScrollToTop />
+        <Footer profile={profile} />
       </div>
     </>
   );

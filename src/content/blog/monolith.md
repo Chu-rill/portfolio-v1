@@ -4,6 +4,8 @@ description: Simplicity can sometimes be more scalable than sophistication.
 date: 2025-03-14
 tags: [backend, system design]
 cover: /images/mono.jpeg
+coverSize: 480x270
+coverAlt: Illustration: one large monolithic block on the left, an arrow, and many small microservice blocks on the right.
 draft: false
 ---
 

@@ -40,7 +40,7 @@ export function CodeBlock({ children }: { children?: ReactNode }) {
       : null;
 
   return (
-    <pre className="rounded-xl overflow-x-auto text-sm">
+    <pre className="overflow-x-auto rounded-lg text-sm ring-1 ring-line">
       {html ? (
         <code
           className={`hljs language-${lang}`}

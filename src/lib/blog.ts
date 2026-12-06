@@ -9,7 +9,9 @@ const files = import.meta.glob("../content/blog/*.md", {
 }) as Record<string, string>;
 
 const allPosts: BlogPost[] = Object.entries(files)
-  .map(([path, raw]) => parsePost(path.split("/").pop()!.replace(/\.md$/, ""), raw))
+  .map(([path, raw]) =>
+    parsePost(path.split("/").pop()!.replace(/\.md$/, ""), raw),
+  )
   // Drafts show up in `npm run dev` but never in production builds.
   .filter((post) => import.meta.env.DEV || !post.draft)
   .sort((a, b) => b.date.localeCompare(a.date));
@@ -23,7 +25,9 @@ export function getPostBySlug(slug: string): BlogPost | undefined {
 }
 
 export function getAllTags(): string[] {
-  return [...new Set(allPosts.flatMap((post) => post.tags))].sort();
+  return [...new Set(allPosts.flatMap((post) => post.tags))].sort((a, b) =>
+    a.localeCompare(b, "en", { sensitivity: "base" }),
+  );
 }
 
 export function formatPostDate(date: string): string {
@@ -36,3 +40,5 @@ export function formatPostDate(date: string): string {
     day: "numeric",
   });
 }
+
+export { formatShortDate } from "./parsePost";

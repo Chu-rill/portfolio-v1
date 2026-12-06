@@ -9,10 +9,9 @@ export default defineConfig({
     rollupOptions: {
       output: {
         // Split rarely-changing libraries into their own chunks so a content
-        // update doesn't force visitors to re-download React and Framer Motion.
+        // update doesn't force visitors to re-download React.
         manualChunks: {
           react: ['react', 'react-dom', 'react-dom/client', 'react-router-dom', 'react-helmet-async'],
-          motion: ['framer-motion'],
         },
       },
     },

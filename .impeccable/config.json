@@ -1,0 +1,20 @@
+{
+  "detector": {
+    "ignoreRules": [],
+    "ignoreFiles": [],
+    "ignoreValues": [
+      {
+        "rule": "design-system-font",
+        "value": "geist",
+        "createdAt": "2026-12-06T19:45:01.769Z",
+        "reason": "user requested preview images match the site font: static Geist is the same face as DESIGN.md's Geist Variable (satori cannot read variable fonts)"
+      },
+      {
+        "rule": "design-system-font",
+        "value": "geist mono",
+        "createdAt": "2026-12-06T19:45:01.781Z",
+        "reason": "user requested preview images match the site font: static Geist Mono is the same face as DESIGN.md's Geist Mono Variable (satori cannot read variable fonts)"
+      }
+    ]
+  }
+}

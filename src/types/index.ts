@@ -8,6 +8,8 @@ export interface Profile {
   phone?: string;
   yearsExperience: number;
   image?: string;
+  /** Full-size portrait for link previews (og:image); `image` is the small on-page copy. */
+  shareImage?: string;
   resume?: string;
   socials: {
     github?: string;
@@ -18,12 +20,26 @@ export interface Profile {
   };
 }
 
+export interface ProjectSpec {
+  label: string;
+  value: string;
+  note?: string;
+}
+
 export interface Project {
   id: string;
   title: string;
   description: string;
   longDescription?: string;
+  /** One line on what the project shows about the backend work, built from existing claims. */
+  summary?: string;
   enhancedDetails?: string;
+  /** Details shown under the project, in the owner's own words. */
+  highlights?: string[];
+  /** Describes the screenshot in `image` for screen readers. */
+  imageAlt?: string;
+  /** Figures shown as spec rows, each one stated elsewhere in this project's data. */
+  specs?: ProjectSpec[];
   tags: string[];
   image?: string;
   links: {
@@ -40,11 +56,22 @@ export interface Experience {
   role: string;
   company: string;
   location?: string;
-  type: "full-time" | "part-time" | "contract" | "internship" | "freelance";
+  type:
+    | "full-time"
+    | "part-time"
+    | "contract"
+    | "internship"
+    | "freelance"
+    | "volunteer"
+    | "student competition";
   startDate: string;
   endDate?: string; // null means current position
   current: boolean;
   highlights: string[];
+  /** Programme or competition the role belonged to, when it isn't the company. */
+  program?: string;
+  /** One-line version, used where the role is listed under "Earlier". */
+  summary?: string;
   technologies?: string[];
   companyUrl?: string;
 }
@@ -92,6 +119,11 @@ export interface BlogPost {
   date: string; // YYYY-MM-DD
   tags: string[];
   cover?: string;
+  /** What the cover shows, for screen readers. Leave out for a purely decorative cover. */
+  coverAlt?: string;
+  /** Intrinsic cover size, so the page reserves its space before it loads. */
+  coverWidth?: number;
+  coverHeight?: number;
   draft: boolean;
   readingTime: number; // minutes
   content: string; // markdown body without frontmatter

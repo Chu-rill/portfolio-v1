@@ -1,94 +1,68 @@
-import { Helmet } from 'react-helmet-async';
-import { m } from "framer-motion";
-import { Home, ArrowLeft } from 'lucide-react';
-import { Container } from '../components/common/Container';
+import { Link, useNavigate } from "react-router-dom";
+import { Helmet } from "react-helmet-async";
+import { Navbar } from "../components/nav/Navbar";
+import { SkipLink } from "../components/common/SkipLink";
+import { Footer } from "../components/footer/Footer";
+import { Container } from "../components/common/Container";
+import profileData from "../data/profile.json";
+import type { Profile } from "../types";
+
+const profile = profileData as Profile;
 
 export function NotFound() {
-  const goHome = () => {
-    window.location.href = '/';
-  };
-
-  const goBack = () => {
-    window.history.back();
-  };
+  const navigate = useNavigate();
+  // Only offer "Go back" when there's somewhere in this site to go back to.
+  const canGoBack = window.history.state?.idx > 0;
 
   return (
     <>
       <Helmet>
-        <title>404 - Page Not Found</title>
-        <meta name="description" content="The page you're looking for doesn't exist." />
+        <title>Page not found - {profile.name.trim()}</title>
+        <meta
+          name="description"
+          content="The page you're looking for doesn't exist."
+        />
         <meta name="robots" content="noindex, nofollow" />
       </Helmet>
 
-      <div className="min-h-screen bg-white dark:bg-background-dark flex items-center justify-center">
-        <Container>
-          <m.div
-            initial={{ opacity: 0, y: 30 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.8 }}
-            className="text-center"
-          >
-            {/* 404 Animation */}
-            <m.div
-              initial={{ scale: 0.5 }}
-              animate={{ scale: 1 }}
-              transition={{ delay: 0.2, type: "spring", stiffness: 100 }}
-              className="mb-8"
-            >
-              <span className="text-9xl font-bold text-transparent bg-gradient-to-r from-brand-500 to-purple-600 bg-clip-text">
-                404
-              </span>
-            </m.div>
-
-            <m.h1
-              initial={{ opacity: 0, y: 20 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ delay: 0.4 }}
-              className="text-4xl font-bold text-gray-900 dark:text-white mb-4"
-            >
-              Oops! Page Not Found
-            </m.h1>
-
-            <m.p
-              initial={{ opacity: 0, y: 20 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ delay: 0.6 }}
-              className="text-lg text-gray-600 dark:text-gray-300 mb-8 max-w-md mx-auto"
-            >
-              The page you're looking for doesn't exist or has been moved.
-              Let's get you back on track!
-            </m.p>
-
-            <m.div
-              initial={{ opacity: 0, y: 20 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ delay: 0.8 }}
-              className="flex flex-col sm:flex-row items-center justify-center gap-4"
-            >
-              <button
-                onClick={goHome}
-                className="btn-primary inline-flex items-center"
-              >
-                <Home className="mr-2 h-4 w-4" />
-                Go Home
-              </button>
-              
-              <button
-                onClick={goBack}
-                className="btn-secondary inline-flex items-center"
-              >
-                <ArrowLeft className="mr-2 h-4 w-4" />
-                Go Back
-              </button>
-            </m.div>
-
-            {/* Decorative elements */}
-            <div className="absolute inset-0 overflow-hidden pointer-events-none">
-              <div className="absolute -top-40 -right-80 w-80 h-80 bg-brand-500/5 rounded-full blur-3xl"></div>
-              <div className="absolute -bottom-40 -left-80 w-80 h-80 bg-purple-500/5 rounded-full blur-3xl"></div>
+      <div className="flex min-h-screen flex-col">
+        <SkipLink />
+        <Navbar />
+        <main id="content" className="flex flex-1 items-center pb-24 pt-28">
+          <Container size="lg">
+            <div className="grid gap-4 md:grid-cols-[10rem_1fr] md:gap-8">
+              <p className="order-last font-mono text-[13px] leading-6 text-muted md:order-none md:leading-[3.25rem]">
+                Error 404
+              </p>
+              <div>
+                <h1 className="text-[2.5rem] font-semibold leading-[1.1] tracking-[-0.03em] text-ink sm:text-5xl">
+                  Page not found
+                </h1>
+                <p className="mt-4 max-w-[48ch] text-lg leading-relaxed text-muted">
+                  The page you're looking for doesn't exist or has been moved.
+                </p>
+                <div className="mt-8 flex flex-wrap gap-3">
+                  <Link to="/" className="btn-primary">
+                    Go to the home page
+                  </Link>
+                  <Link to="/blog" className="btn-secondary">
+                    Read the writing
+                  </Link>
+                  {canGoBack && (
+                    <button
+                      type="button"
+                      onClick={() => navigate(-1)}
+                      className="btn-secondary"
+                    >
+                      Go back
+                    </button>
+                  )}
+                </div>
+              </div>
             </div>
-          </m.div>
-        </Container>
+          </Container>
+        </main>
+        <Footer profile={profile} />
       </div>
     </>
   );

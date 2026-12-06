@@ -4,6 +4,7 @@ description: There’s a fine line between preparing to work and avoiding the wo
 date: 2025-07-14
 tags: [self, system design]
 cover: /images/productivity.jpg
+coverSize: 1200x675
 draft: false
 ---
 

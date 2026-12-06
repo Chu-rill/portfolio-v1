@@ -1,11 +1,11 @@
 import { useEffect } from "react";
 import { Link, useParams } from "react-router-dom";
 import { Helmet } from "react-helmet-async";
-import { m } from "framer-motion";
 import ReactMarkdown from "react-markdown";
 import remarkGfm from "remark-gfm";
-import { ArrowLeft, ArrowRight, Calendar, Clock } from "lucide-react";
+import { ArrowLeft, ArrowRight } from "lucide-react";
 import { Navbar } from "../components/nav/Navbar";
+import { SkipLink } from "../components/common/SkipLink";
 import { Footer } from "../components/footer/Footer";
 import { Container } from "../components/common/Container";
 import { ScrollToTop } from "../components/common/ScrollToTop";
@@ -75,62 +75,70 @@ export function BlogPost() {
         </script>
       </Helmet>
 
-      <div className="min-h-screen flex flex-col bg-white dark:bg-background-dark">
+      <div className="flex min-h-screen flex-col">
+        <SkipLink />
         <Navbar />
 
-        <main className="flex-1 pt-28 pb-24">
-          <Container size="sm">
+        <main id="content" className="flex-1 pb-24 pt-28 sm:pt-32">
+          <Container size="read">
             <Link
               to="/blog"
-              className="inline-flex items-center text-sm font-medium text-gray-500 dark:text-gray-400 hover:text-brand-500 dark:hover:text-brand-400 transition-colors mb-8 group"
+              className="hit inline-flex items-center gap-1.5 text-sm text-muted transition-colors hover:text-ink"
             >
-              <ArrowLeft className="mr-2 h-4 w-4 group-hover:-translate-x-1 transition-transform" />
+              <ArrowLeft className="h-4 w-4" aria-hidden="true" />
               All posts
             </Link>
 
-            <m.article
-              initial={{ opacity: 0, y: 20 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.5, ease: "easeOut" }}
-            >
-              <header className="mb-10">
-                <h1 className="text-3xl sm:text-4xl md:text-5xl font-bold tracking-tight text-gray-900 dark:text-white mb-4">
+            <article className="mt-8">
+              <header className="mb-10 border-b border-line pb-8">
+                <h1 className="text-3xl font-semibold leading-[1.2] tracking-[-0.025em] text-ink sm:text-4xl">
                   {post.title}
                 </h1>
-                <div className="flex flex-wrap items-center justify-between gap-4">
-                  <div className="flex flex-wrap items-center gap-4 text-sm text-gray-500 dark:text-gray-400">
-                    <span className="inline-flex items-center gap-1.5">
-                      <Calendar className="h-4 w-4" />
-                      <time dateTime={post.date}>
-                        {formatPostDate(post.date)}
-                      </time>
-                    </span>
-                    <span className="inline-flex items-center gap-1.5">
-                      <Clock className="h-4 w-4" />
-                      {post.readingTime} min read
-                    </span>
-                    {post.tags.map((tag) => (
-                      <Link
-                        key={tag}
-                        to={`/blog?tag=${encodeURIComponent(tag)}`}
-                        className="px-2.5 py-0.5 rounded-full bg-gray-100 text-gray-700 dark:bg-gray-800 dark:text-gray-300 hover:bg-brand-500 hover:text-white transition-colors"
-                      >
-                        {tag}
-                      </Link>
-                    ))}
-                  </div>
+                {post.description && (
+                  <p className="mt-4 text-lg leading-relaxed text-muted">
+                    {post.description}
+                  </p>
+                )}
+                <div className="mt-6 flex flex-wrap items-center justify-between gap-x-6 gap-y-4">
+                  <p className="font-mono text-[13px] text-muted tabular">
+                    <time dateTime={post.date}>
+                      {formatPostDate(post.date)}
+                    </time>
+                    <span aria-hidden="true"> · </span>
+                    {post.readingTime} min read
+                  </p>
                   <ShareButton post={post} />
                 </div>
+                {post.tags.length > 0 && (
+                  <ul
+                    aria-label="Topics"
+                    className="mt-4 flex flex-wrap gap-x-4 gap-y-1"
+                  >
+                    {post.tags.map((tag) => (
+                      <li key={tag}>
+                        <Link
+                          to={`/blog?tag=${encodeURIComponent(tag)}`}
+                          className="hit font-mono text-xs text-muted underline decoration-line-strong underline-offset-4 transition-colors hover:text-ink hover:decoration-ink"
+                        >
+                          {tag}
+                        </Link>
+                      </li>
+                    ))}
+                  </ul>
+                )}
                 {post.cover && (
                   <img
                     src={post.cover}
-                    alt=""
-                    className="mt-8 w-full rounded-2xl border border-gray-200 dark:border-gray-800"
+                    alt={post.coverAlt ?? ""}
+                    width={post.coverWidth}
+                    height={post.coverHeight}
+                    // Natural size up to the column width: small covers stay sharp instead of upscaling.
+                    className="mt-8 h-auto max-w-full rounded-lg ring-1 ring-line"
                   />
                 )}
               </header>
 
-              <div className="prose prose-lg dark:prose-invert max-w-none prose-headings:scroll-mt-24 prose-a:text-brand-600 dark:prose-a:text-brand-400 prose-code:before:content-none prose-code:after:content-none prose-pre:p-0 prose-pre:bg-transparent prose-img:rounded-xl">
+              <div className="prose prose-lg prose-site max-w-none prose-headings:scroll-mt-24 prose-pre:bg-transparent prose-pre:p-0">
                 <ReactMarkdown
                   remarkPlugins={[remarkGfm]}
                   components={{
@@ -146,6 +154,7 @@ export function BlogPost() {
                           {...props}
                         >
                           {children}
+                          <span className="sr-only"> (opens in a new tab)</span>
                         </a>
                       ),
                     pre: ({ children }) => <CodeBlock>{children}</CodeBlock>,
@@ -155,28 +164,24 @@ export function BlogPost() {
                 </ReactMarkdown>
               </div>
 
-              <div className="mt-12 flex flex-wrap items-center justify-between gap-4 rounded-2xl border border-gray-200 dark:border-gray-800 bg-gray-50 dark:bg-surface-dark px-6 py-5">
-                <p className="font-semibold text-gray-900 dark:text-white">
-                  Enjoyed this post? Pass it on.
-                </p>
+              <div className="mt-14 flex flex-wrap items-center justify-between gap-4 border-y border-line py-5">
+                <p className="text-ink">Enjoyed this post? Pass it on.</p>
                 <ShareButton post={post} openUpward label="Share this post" />
               </div>
-            </m.article>
+            </article>
 
             {(newer || older) && (
               <nav
                 aria-label="More posts"
-                className="mt-16 pt-8 border-t border-gray-200 dark:border-gray-800 grid sm:grid-cols-2 gap-4"
+                className="mt-10 grid gap-6 sm:grid-cols-2"
               >
                 {older ? (
-                  <Link
-                    to={`/blog/${older.slug}`}
-                    className="p-4 rounded-xl border border-gray-200 dark:border-gray-800 hover:border-brand-400 dark:hover:border-brand-500 transition-colors"
-                  >
-                    <span className="flex items-center text-xs text-gray-500 dark:text-gray-400 mb-1">
-                      <ArrowLeft className="mr-1 h-3 w-3" /> Older
+                  <Link to={`/blog/${older.slug}`} className="group -m-3 rounded-md p-3 transition-colors duration-150 hover:bg-hover">
+                    <span className="flex items-center gap-1 text-sm text-muted">
+                      <ArrowLeft className="h-3.5 w-3.5" aria-hidden="true" />{" "}
+                      Older
                     </span>
-                    <span className="font-semibold text-gray-900 dark:text-white">
+                    <span className="mt-1 block font-medium text-ink transition-colors duration-150 group-hover:text-accent">
                       {older.title}
                     </span>
                   </Link>
@@ -186,12 +191,13 @@ export function BlogPost() {
                 {newer && (
                   <Link
                     to={`/blog/${newer.slug}`}
-                    className="p-4 rounded-xl border border-gray-200 dark:border-gray-800 hover:border-brand-400 dark:hover:border-brand-500 transition-colors sm:text-right"
+                    className="group -m-3 rounded-md p-3 transition-colors duration-150 hover:bg-hover sm:text-right"
                   >
-                    <span className="flex items-center sm:justify-end text-xs text-gray-500 dark:text-gray-400 mb-1">
-                      Newer <ArrowRight className="ml-1 h-3 w-3" />
+                    <span className="flex items-center gap-1 text-sm text-muted sm:justify-end">
+                      Newer{" "}
+                      <ArrowRight className="h-3.5 w-3.5" aria-hidden="true" />
                     </span>
-                    <span className="font-semibold text-gray-900 dark:text-white">
+                    <span className="mt-1 block font-medium text-ink transition-colors duration-150 group-hover:text-accent">
                       {newer.title}
                     </span>
                   </Link>
