@@ -126,10 +126,10 @@ export function Work({ lead, others, leadPostSlug, leadPostTitle }: WorkProps) {
             <li key={p.id}>
               <article
                 aria-labelledby={`${p.id}-title`}
-                className="grid gap-5 py-8 md:grid-cols-[17rem_1fr] md:gap-8"
+                className="grid gap-5 py-10 lg:grid-cols-[5fr_6fr] lg:gap-10"
               >
                 {p.image && (
-                  <div className="self-start overflow-hidden rounded-lg bg-wash ring-1 ring-line md:mt-1">
+                  <div className="self-start overflow-hidden rounded-lg bg-wash ring-1 ring-line lg:mt-1">
                     <img
                       src={p.image}
                       alt={p.imageAlt ?? `${p.title} screenshot`}

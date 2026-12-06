@@ -5,17 +5,21 @@ import type { Profile } from "../../types";
 
 export function Hero({ profile }: { profile: Profile }) {
   return (
-    <section id="top" aria-labelledby="hero-title" className="pt-28 pb-16 sm:pt-36 sm:pb-24">
+    <section
+      id="top"
+      aria-labelledby="hero-title"
+      className="pt-28 pb-16 sm:pt-36 sm:pb-24"
+    >
       <Container size="lg">
         <div className="grid gap-8 sm:grid-cols-[auto_1fr] sm:gap-10">
           {profile.image && (
             <img
               src={profile.image}
               alt={`Portrait of ${profile.name}`}
-              width={128}
-              height={128}
+              width={160}
+              height={160}
               fetchPriority="high"
-              className="rise [--i:0] h-20 w-20 rounded-lg object-cover object-top ring-1 ring-line sm:mt-2 sm:h-32 sm:w-32"
+              className="rise [--i:0] h-24 w-24 rounded-lg object-cover object-top ring-1 ring-line sm:mt-2 sm:h-40 sm:w-40"
             />
           )}
 
@@ -24,11 +28,14 @@ export function Hero({ profile }: { profile: Profile }) {
               id="hero-title"
               className="rise [--i:1] text-[min(2.5rem,calc(1rem+7vw))] [overflow-wrap:break-word] font-semibold leading-[1.04] tracking-[-0.035em] text-ink sm:text-6xl"
             >
-              Backend engineer building real‑time systems.
+              Software developer who builds, ships and runs it.
             </h1>
             <p className="rise [--i:2] mt-5 max-w-[56ch] text-lg leading-relaxed text-muted">
-              I'm {profile.name}. I build APIs, data layers and live messaging with NestJS,
-              PostgreSQL, Redis, WebSockets and WebRTC. Based in {profile.location}.
+              I'm {profile.name}. a full-stack developer in {profile.location} I
+              build web apps from database to, UI with TypeScript, React, NestJS
+              and PostgreSQL, and I like real-time features like live chat and
+              video calls. Outside of class and projects, I run a homelab where
+              I self-host my own services with Docker.
             </p>
 
             <div className="rise [--i:3] mt-8 flex flex-wrap items-center gap-3">
@@ -49,7 +56,7 @@ export function Hero({ profile }: { profile: Profile }) {
               <a
                 id="hero-email"
                 href={`mailto:${profile.email}`}
-                className="ml-1 text-sm text-muted [overflow-wrap:anywhere] transition-colors hover:text-ink"
+                className="text-sm text-muted [overflow-wrap:anywhere] sm:ml-1 transition-colors hover:text-ink"
               >
                 {profile.email}
               </a>

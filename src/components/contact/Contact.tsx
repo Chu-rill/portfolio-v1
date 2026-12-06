@@ -9,12 +9,20 @@ export function Contact({ profile }: { profile: Profile }) {
 
   return (
     <Section id="contact" title="Contact">
-      <h3 className="max-w-[22ch] text-3xl font-semibold leading-tight tracking-[-0.025em] text-ink sm:text-4xl">
-        Hiring for backend or real-time work?
+      <h3 className="text-3xl font-semibold leading-tight tracking-[-0.025em] text-ink sm:text-4xl">
+        Let's work together
       </h3>
-      <p className="mt-4 max-w-[52ch] text-lg leading-relaxed text-muted">
-        Email is the fastest way to reach me.
-      </p>
+      <div className="mt-4 max-w-[56ch] space-y-3 text-lg leading-relaxed text-muted">
+        <p>
+          Open to co-op, internship and junior developer roles, plus freelance
+          projects.
+        </p>
+        <p>
+          Whether it's a web app, an API or something real-time, I'd like to
+          hear about it.
+        </p>
+      </div>
+      <p className="mt-3 text-sm text-muted">I usually reply within a day.</p>
 
       <p className="mt-8">
         <a
