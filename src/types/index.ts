@@ -20,6 +20,17 @@ export interface Profile {
   };
 }
 
+export interface ProjectImage {
+  src: string;
+  /** What the screenshot shows, for screen readers. */
+  alt: string;
+  /** Optional short line shown under the image. */
+  caption?: string;
+  /** Pixel size of the file, so the page reserves the right space before it loads. */
+  width?: number;
+  height?: number;
+}
+
 export interface ProjectSpec {
   label: string;
   value: string;
@@ -36,8 +47,8 @@ export interface Project {
   enhancedDetails?: string;
   /** Details shown under the project, in the owner's own words. */
   highlights?: string[];
-  /** Describes the screenshot in `image` for screen readers. */
-  imageAlt?: string;
+  /** Screenshots shown with the project, first one largest. Any number works. */
+  images?: ProjectImage[];
   /** Figures shown as spec rows, each one stated elsewhere in this project's data. */
   specs?: ProjectSpec[];
   tags: string[];

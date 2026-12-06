@@ -36,7 +36,29 @@
         "note": "Sign-in with Google OAuth"
       }
     ],
-    "summary": "Real-time communication platform: instant messaging, HD video calls, screen sharing and collaborative rooms. Next.js on the front, a NestJS backend on PostgreSQL, Socket.IO for the real-time layer and WebRTC for peer-to-peer calls."
+    "summary": "Real-time communication platform: instant messaging, HD video calls, screen sharing and collaborative rooms. Next.js on the front, a NestJS backend on PostgreSQL, Socket.IO for the real-time layer and WebRTC for peer-to-peer calls.",
+    "images": [
+      {
+        "src": "/images/project5.webp",
+        "alt": "The main home page image of Banter",
+        "width": 1200,
+        "height": 665
+      },
+      {
+        "src": "/images/banter-chat.webp",
+        "alt": "Banter chat view: friends list on the left, a one-to-one conversation with images on the right",
+        "caption": "Chat: rooms, friends and live messages",
+        "width": 960,
+        "height": 551
+      },
+      {
+        "src": "/images/banter-call.webp",
+        "alt": "Banter video call between two participants, with call controls below",
+        "caption": "Video call over WebRTC (faces covered)",
+        "width": 960,
+        "height": 532
+      }
+    ]
   },
   {
     "id": "recapify",
@@ -63,7 +85,14 @@
       "Processes and summarizes over 10,000 words per session using Gemini AI, with a 60% faster response time through server-side caching.",
       "Built with React, NestJS and PostgreSQL, integrating Unreal Speech TTS for high-quality, downloadable audio output."
     ],
-    "imageAlt": "Recapify home page: “Transform Documents into Audio Summaries with AI”, with an Upload Document button"
+    "images": [
+      {
+        "src": "/images/project1.webp",
+        "alt": "Recapify home page: “Transform Documents into Audio Summaries with AI”, with an Upload Document button",
+        "width": 1200,
+        "height": 544
+      }
+    ]
   },
   {
     "id": "innkeeperpro",
@@ -89,7 +118,14 @@
       "Handles thousands of concurrent bookings using Prisma ORM and PostgreSQL.",
       "Includes JWT authentication, secure payment processing and an analytics dashboard, with booking updates 90% faster than traditional API-based systems."
     ],
-    "imageAlt": "InnkeeperPro home page: a welcome banner above a hotel search form with destination and price range"
+    "images": [
+      {
+        "src": "/images/project4.webp",
+        "alt": "InnkeeperPro home page: a welcome banner above a hotel search form with destination and price range",
+        "width": 1200,
+        "height": 530
+      }
+    ]
   },
   {
     "id": "storynest",
@@ -115,7 +151,14 @@
       "Supports rich-text editing, engagement tracking and optimized image uploads.",
       "Reached over 500 active users with an average post engagement rate of 68%."
     ],
-    "imageAlt": "StoryNest feed: latest posts beside category filters, popular tags and a newsletter signup"
+    "images": [
+      {
+        "src": "/images/project2.webp",
+        "alt": "StoryNest feed: latest posts beside category filters, popular tags and a newsletter signup",
+        "width": 1200,
+        "height": 550
+      }
+    ]
   },
   {
     "id": "trivio",
@@ -132,7 +175,15 @@
       "github": "https://github.com/Chu-rill/Quiz_app"
     },
     "featured": false,
-    "status": "completed"
+    "status": "completed",
+    "images": [
+      {
+        "src": "/images/project7.webp",
+        "alt": "Trivio screenshot",
+        "width": 1200,
+        "height": 572
+      }
+    ]
   },
   {
     "id": "world-unemployed-friends-day",
@@ -150,6 +201,14 @@
       "github": "https://github.com/Chu-rill/unemployed"
     },
     "featured": false,
-    "status": "completed"
+    "status": "completed",
+    "images": [
+      {
+        "src": "/images/project8.webp",
+        "alt": "World Unemployed Friends Day screenshot",
+        "width": 1200,
+        "height": 834
+      }
+    ]
   }
 ]

@@ -1,6 +1,7 @@
 import { Link } from "react-router-dom";
 import { ArrowUpRight } from "lucide-react";
 import { Section } from "../common/Section";
+import { Gallery } from "./Gallery";
 import type { Project } from "../../types";
 
 interface WorkProps {
@@ -26,48 +27,11 @@ function ExternalLink({ href, children }: { href: string; children: string }) {
   );
 }
 
-// Real captures from the running app (provenance in each file's .json sidecar).
-const banterShots = [
-  {
-    src: "/images/banter-chat.webp",
-    alt: "Banter chat view: friends list on the left, a one-to-one conversation with images on the right",
-    caption: "Chat: rooms, friends and live messages",
-    width: 960,
-    height: 551,
-  },
-  {
-    src: "/images/banter-call.webp",
-    alt: "Banter video call between two participants, with call controls below",
-    caption: "Video call over WebRTC (faces covered)",
-    width: 960,
-    height: 532,
-  },
-];
-
 export function Work({ lead, others, leadPostSlug, leadPostTitle }: WorkProps) {
   return (
     <Section id="projects" title="Projects">
       <article aria-labelledby="lead-title">
-        <div className="grid gap-4 sm:grid-cols-2">
-          {banterShots.map((shot) => (
-            <figure key={shot.src}>
-              <div className="overflow-hidden rounded-lg bg-wash ring-1 ring-line">
-                <img
-                  src={shot.src}
-                  alt={shot.alt}
-                  width={shot.width}
-                  height={shot.height}
-                  loading="lazy"
-                  decoding="async"
-                  className="aspect-[1376/790] w-full object-cover object-center"
-                />
-              </div>
-              <figcaption className="mt-2 text-xs text-muted">
-                {shot.caption}
-              </figcaption>
-            </figure>
-          ))}
-        </div>
+        {lead.images && <Gallery images={lead.images} />}
 
         <div className="mt-8 grid gap-8 lg:grid-cols-[1fr_1.15fr] lg:gap-12">
           <div>
@@ -128,17 +92,9 @@ export function Work({ lead, others, leadPostSlug, leadPostTitle }: WorkProps) {
                 aria-labelledby={`${p.id}-title`}
                 className="grid gap-5 py-10 lg:grid-cols-[5fr_6fr] lg:gap-10"
               >
-                {p.image && (
-                  <div className="self-start overflow-hidden rounded-lg bg-wash ring-1 ring-line lg:mt-1">
-                    <img
-                      src={p.image}
-                      alt={p.imageAlt ?? `${p.title} screenshot`}
-                      width={1200}
-                      height={545}
-                      loading="lazy"
-                      decoding="async"
-                      className="aspect-[11/5] w-full object-cover object-top"
-                    />
+                {p.images && p.images.length > 0 && (
+                  <div className="self-start lg:mt-1">
+                    <Gallery images={p.images} />
                   </div>
                 )}
                 <div className="min-w-0">

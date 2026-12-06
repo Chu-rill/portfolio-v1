@@ -16,10 +16,10 @@ export function Hero({ profile }: { profile: Profile }) {
             <img
               src={profile.image}
               alt={`Portrait of ${profile.name}`}
-              width={160}
-              height={160}
+              width={200}
+              height={200}
               fetchPriority="high"
-              className="rise [--i:0] h-24 w-24 rounded-lg object-cover object-top ring-1 ring-line sm:mt-2 sm:h-40 sm:w-40"
+              className="rise [--i:0] h-32 w-32 rounded-lg object-cover object-top ring-1 ring-line sm:mt-2 sm:h-48 sm:w-48"
             />
           )}
 
