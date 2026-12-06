@@ -1,4 +1,4 @@
-import { ArrowUpRight } from "lucide-react";
+import { ArrowUpRight, Phone } from "lucide-react";
 import { Section } from "../common/Section";
 import { CopyEmail } from "../common/CopyEmail";
 import { socialLinks } from "../../lib/socials";
@@ -25,6 +25,19 @@ export function Contact({ profile }: { profile: Profile }) {
           {profile.email}
         </a>
       </p>
+
+      {profile.phone && (
+        <p className="mt-3">
+          <a
+            href={`tel:${profile.phone.replace(/[^\d+]/g, "")}`}
+            className="hit inline-flex items-center gap-2 font-mono text-base text-muted tabular transition-colors hover:text-ink"
+          >
+            <Phone className="h-4 w-4" aria-hidden="true" />
+            <span className="sr-only">Phone: </span>
+            {profile.phone}
+          </a>
+        </p>
+      )}
 
       <div className="mt-6 flex flex-wrap items-center gap-3">
         <CopyEmail
