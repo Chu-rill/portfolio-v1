@@ -16,10 +16,13 @@ export function Hero({ profile }: { profile: Profile }) {
             <img
               src={profile.image}
               alt={`Portrait of ${profile.name}`}
-              width={200}
-              height={200}
+              width={720}
+              height={960}
               fetchPriority="high"
-              className="rise [--i:0] h-32 w-32 rounded-lg object-cover object-top ring-1 ring-line sm:mt-2 sm:h-48 sm:w-48"
+              // Size: phones are full width, centred, cropped to 5:4 (aspect-[5/4]).
+              // From 640px it's a 4:5 portrait: sm:w-48 = 192px wide, lg:w-60 = 240px
+              // on wide screens. Change the w-* numbers (x 4 = px); height follows.
+              className="rise [--i:0] mx-auto aspect-[5/4] h-auto w-full max-w-sm rounded-lg object-cover object-[center_35%] ring-1 ring-line sm:mx-0 sm:mt-2 sm:aspect-[4/5] sm:w-48 sm:max-w-none sm:object-top lg:w-60"
             />
           )}
 
