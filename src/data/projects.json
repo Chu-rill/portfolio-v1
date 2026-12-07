@@ -12,7 +12,7 @@
       "WebRTC",
       "PostgreSQL"
     ],
-    "image": "/images/banter-chat.webp",
+    "image": "/images/banter-chat-v2.webp",
     "links": {
       "live": "https://banter-dusky.vercel.app/",
       "github": "https://github.com/Chu-rill/Banter"
@@ -39,13 +39,13 @@
     "summary": "Real-time communication platform: instant messaging, HD video calls, screen sharing and collaborative rooms. Next.js on the front, a NestJS backend on PostgreSQL, Socket.IO for the real-time layer and WebRTC for peer-to-peer calls.",
     "images": [
       {
-        "src": "/images/project5.webp",
+        "src": "/images/project5-v2.webp",
         "alt": "The main home page image of Banter",
         "width": 1200,
         "height": 665
       },
       {
-        "src": "/images/banter-chat.webp",
+        "src": "/images/banter-chat-v2.webp",
         "alt": "Banter chat view: friends list on the left, a one-to-one conversation with images on the right",
         "caption": "Chat: rooms, friends and live messages",
         "width": 960,
