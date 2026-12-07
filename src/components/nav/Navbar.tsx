@@ -17,6 +17,7 @@ interface NavItem {
 const navItems: NavItem[] = [
   { name: "Projects", section: "projects" },
   { name: "Experience", section: "experience" },
+  { name: "Certifications", section: "certifications" },
   { name: "Writing", section: "writing", route: "/blog" },
   { name: "Contact", section: "contact" },
 ];

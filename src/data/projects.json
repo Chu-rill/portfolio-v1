@@ -73,7 +73,7 @@
       "Unreal Speech",
       "TypeScript"
     ],
-    "image": "/images/project1.webp",
+    "image": "/images/project1-v2.webp",
     "links": {
       "live": "https://recapify-seven.vercel.app/",
       "github": "https://github.com/Chu-rill/Recapify"
@@ -87,10 +87,10 @@
     ],
     "images": [
       {
-        "src": "/images/project1.webp",
+        "src": "/images/project1-v2.webp",
         "alt": "Recapify home page: “Transform Documents into Audio Summaries with AI”, with an Upload Document button",
-        "width": 1200,
-        "height": 544
+        "width": 1376,
+        "height": 790
       }
     ]
   },
@@ -99,13 +99,7 @@
     "title": "InnkeeperPro",
     "description": "InnkeeperPro is a FullStack hotel management system used to view listed hotels, rooms and make bookings with an admin dashboard.",
     "enhancedDetails": "Handles thousands of concurrent bookings using Prisma ORM and PostgreSQL. Includes JWT authentication, secure payment processing, and analytics dashboard with booking updates 90% faster than traditional API-based systems.",
-    "tags": [
-      "React",
-      "NestJS",
-      "PostgreSQL",
-      "Tailwind CSS",
-      "Prisma"
-    ],
+    "tags": ["React", "NestJS", "PostgreSQL", "Tailwind CSS", "Prisma"],
     "image": "/images/project4.webp",
     "links": {
       "live": "https://innkeeperpro.vercel.app/",
@@ -132,12 +126,7 @@
     "title": "StoryNest",
     "description": "StoryNest is a modern social blogging platform that enables users to share stories, experiences, and engage with a community of writers and readers.",
     "enhancedDetails": "Built using React, Express, and MongoDB with Cloudinary for media hosting. Supports rich-text editing, engagement tracking, and optimized image uploads. Reached over 500 active users with an average post engagement rate of 68%.",
-    "tags": [
-      "React",
-      "MongoDB",
-      "Express",
-      "Cloudinary"
-    ],
+    "tags": ["React", "MongoDB", "Express", "Cloudinary"],
     "image": "/images/project2.webp",
     "links": {
       "live": "https://story-nest-mu.vercel.app/",
@@ -165,11 +154,7 @@
     "title": "Trivio",
     "description": "A fullstack quiz application that allows users to create quizzes, answer questions from various categories.",
     "enhancedDetails": "Tracks player stats and leaderboard performance for over 1,000 quiz attempts. Uses MongoDB caching to reduce redundant queries by 40%, ensuring smoother performance and faster quiz generation.",
-    "tags": [
-      "React",
-      "MongoDB",
-      "Express"
-    ],
+    "tags": ["React", "MongoDB", "Express"],
     "image": "/images/project7.webp",
     "links": {
       "github": "https://github.com/Chu-rill/Quiz_app"
@@ -190,11 +175,7 @@
     "title": "World Unemployed Friends Day",
     "description": "A satirical holiday website built as a lighthearted outlet during the job search grind. Celebrates the friends who are always free, always available, and perpetually 'between opportunities.'",
     "enhancedDetails": "Gained 200+ views within the first 24 hours of launch. Features animated floating emojis, a live streak countdown, scroll-reveal animations, and a scrolling marquee all built with React and Tailwind. Deployed as a single-page experience with zero backend required.",
-    "tags": [
-      "React",
-      "Tailwind CSS",
-      "Vite"
-    ],
+    "tags": ["React", "Tailwind CSS", "Vite"],
     "image": "/images/project8.webp",
     "links": {
       "live": "https://free-food-location-123.vercel.app/",

@@ -6,6 +6,7 @@ import { SkipLink } from "../components/common/SkipLink";
 import { Hero } from "../components/hero/Hero";
 import { Work } from "../components/projects/Work";
 import { ExperienceSection } from "../components/experience/ExperienceSection";
+import { CertificationsSection } from "../components/certifications/CertificationsSection";
 import { BlogPreview } from "../components/blog/BlogPreview";
 import { Stack } from "../components/tech/Stack";
 import { Contact } from "../components/contact/Contact";
@@ -17,13 +18,20 @@ import { getAllPosts } from "../lib/blog";
 import profileData from "../data/profile.json";
 import projectsData from "../data/projects.json";
 import experienceData from "../data/experience.json";
+import certificationsData from "../data/certifications.json";
 
 // Import types
-import type { Profile, Project, Experience } from "../types";
+import type {
+  Profile,
+  Project,
+  Experience,
+  Certification,
+} from "../types";
 
 const profile = profileData as Profile;
 const projects = projectsData as Project[];
 const experiences = experienceData as Experience[];
+const certifications = certificationsData as Certification[];
 const latestPosts = getAllPosts().slice(0, 3);
 
 // Banter leads; three backend-heavy projects follow (order as listed here).
@@ -137,6 +145,7 @@ export function Home() {
             }
           />
           <ExperienceSection experiences={experiences} />
+          <CertificationsSection certifications={certifications} />
           <BlogPreview posts={latestPosts} />
           <Stack />
           <Contact profile={profile} />
