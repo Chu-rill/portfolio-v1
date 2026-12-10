@@ -127,7 +127,7 @@
     "description": "StoryNest is a modern social blogging platform that enables users to share stories, experiences, and engage with a community of writers and readers.",
     "enhancedDetails": "Built using React, Express, and MongoDB with Cloudinary for media hosting. Supports rich-text editing, engagement tracking, and optimized image uploads. Reached over 500 active users with an average post engagement rate of 68%.",
     "tags": ["React", "MongoDB", "Express", "Cloudinary"],
-    "image": "/images/project2.webp",
+    "image": "/images/project2-v2.webp",
     "links": {
       "live": "https://story-nest-mu.vercel.app/",
       "github": "https://github.com/Chu-rill/StoryNest"
@@ -142,7 +142,7 @@
     ],
     "images": [
       {
-        "src": "/images/project2.webp",
+        "src": "/images/project2-v2.webp",
         "alt": "StoryNest feed: latest posts beside category filters, popular tags and a newsletter signup",
         "width": 1200,
         "height": 550
