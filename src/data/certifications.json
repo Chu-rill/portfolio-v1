@@ -16,5 +16,14 @@
     "description": "Certificate of completion for the Cisco Linux Essentials course.",
     "credentialUrl": "/documents/LinuxEssentialsUpdate20261213-21-oe621q.pdf",
     "featured": true
+  },
+  {
+    "id": "certificate-of-contribution",
+    "name": "Certificate Of Contribution",
+    "issuer": "Cisco",
+    "issueDate": "2026-12",
+    "description": "Certificate Of Contribution for the Google developer group on campus ilorin.",
+    "credentialUrl": "/documents/Churchill Daniel-43554962396.pdf",
+    "featured": true
   }
 ]
