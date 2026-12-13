@@ -34,5 +34,32 @@
     "description": "Certificate Of Attendance for 'Artificial Intelligence: The future of Education'.",
     "credentialUrl": "/documents/777729e7-729a-4af3-8d56-124917c51992.pdf",
     "featured": true
+  },
+  {
+    "id": "fll-city-shaper-2020",
+    "name": "FIRST LEGO League: City Shaper",
+    "issuer": "CODERINA Education and Technology Foundation",
+    "issueDate": "2020-01",
+    "description": "Certificate of participation at the Nigeria Regional Championship of the FIRST LEGO League program (City Shaper season).",
+    "credentialUrl": "/documents/ROBOTICS SS1.JPG",
+    "featured": true
+  },
+  {
+    "id": "fll-replay-2021",
+    "name": "FIRST LEGO League Challenge: RePLAY",
+    "issuer": "FIRST LEGO League Nigeria",
+    "issueDate": "2021-01",
+    "description": "Certificate of participation at the Regional Championship of FIRST LEGO League Nigeria (RePLAY season).",
+    "credentialUrl": "/documents/ROBOTICS SS2.JPG",
+    "featured": true
+  },
+  {
+    "id": "fll-cargo-connect-2022",
+    "name": "FIRST LEGO League Challenge: Cargo Connect",
+    "issuer": "Coderina EdTech",
+    "issueDate": "2022-02",
+    "description": "Certificate for successful participation in the FLL Regional Championship at FGGC Bauchi (Cargo Connect season).",
+    "credentialUrl": "/documents/ROBOTICS SS3.JPG",
+    "featured": true
   }
 ]
