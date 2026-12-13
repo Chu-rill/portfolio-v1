@@ -7,5 +7,14 @@
     "description": "Certificate of participation in the provincial Coding competition, representing Mohawk College.",
     "credentialUrl": "/documents/skills-ontario-2026-coding.pdf",
     "featured": true
+  },
+  {
+    "id": "cisco-linux-essentials",
+    "name": "Cisco Linux Essentials",
+    "issuer": "Cisco",
+    "issueDate": "2026-12",
+    "description": "Certificate of completion for the Cisco Linux Essentials course.",
+    "credentialUrl": "/documents/LinuxEssentialsUpdate20261213-21-oe621q.pdf",
+    "featured": true
   }
 ]
