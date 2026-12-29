@@ -1,5 +1,41 @@
 [
   {
+    "id": "outflow",
+    "title": "Outflow",
+    "description": "A self-hosted spending tracker that records every card in one ledger without manual entry. An iOS Shortcut logs each Apple Pay tap as it happens, bank notifications and CSV statements fill in the rest, and the app explains in plain sentences what changed and what to try.",
+    "enhancedDetails": "Purchases from Apple Wallet, bank notifications, CSV imports and typed entries are merged so each one is logged once. Merchants are filed into categories automatically. Built with React and Vite on the front and a NestJS API on PostgreSQL, with email,PWA,one-time-code and Google sign-in through Better Auth, deployed with Docker and GitHub Actions.",
+    "tags": [
+      "React",
+      "NestJS",
+      "PostgreSQL",
+      "Prisma",
+      "Better Auth",
+      "Docker",
+      "PWA"
+    ],
+    "image": "/images/outflow.webp",
+    "links": {
+      "live": "https://outflow-lyart.vercel.app/",
+      "github": "https://github.com/Chu-rill/Outflow"
+    },
+    "featured": true,
+    "status": "completed",
+    "summary": "Spending tracker that writes its own notes: every card in one ledger, logged from Apple Pay taps, bank notifications and CSV imports, with duplicates merged. React and Vite on the front, a NestJS API on PostgreSQL, self-hosted with Docker.",
+    "highlights": [
+      "Logs each Apple Pay tap seconds after paying through an iOS Shortcut, and merges the same purchase when the bank reports it too.",
+      "Imports bank CSV statements and files purchases by merchant, so history fills in without typing.",
+      "Self-hosted: React and Vite client, NestJS API on PostgreSQL with Prisma, Better Auth for email, code and Google sign-in, deployed by GitHub Actions with Docker."
+    ],
+    "images": [
+      {
+        "src": "/images/outflow.webp",
+        "alt": "Outflow welcome page: “A spending record that writes its own notes.”, beside an example month of $1,951.95 charted against November",
+        "width": 1376,
+        "height": 826
+      }
+    ]
+  },
+  {
     "id": "banter",
     "title": "Banter",
     "description": "Modern real-time communication platform featuring instant messaging, HD video calls, screen sharing and collaborative rooms. Built with a Next.js frontend, a NestJS backend, PostgreSQL database, Socket.IO for real-time features, and WebRTC for peer-to-peer video calling.",
