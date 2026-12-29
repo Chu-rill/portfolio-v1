@@ -21,12 +21,7 @@ import experienceData from "../data/experience.json";
 import certificationsData from "../data/certifications.json";
 
 // Import types
-import type {
-  Profile,
-  Project,
-  Experience,
-  Certification,
-} from "../types";
+import type { Profile, Project, Experience, Certification } from "../types";
 
 const profile = profileData as Profile;
 const projects = projectsData as Project[];
@@ -34,9 +29,9 @@ const experiences = experienceData as Experience[];
 const certifications = certificationsData as Certification[];
 const latestPosts = getAllPosts().slice(0, 3);
 
-// Banter leads; three backend-heavy projects follow (order as listed here).
+// Banter leads; the backend-heavy projects follow (order as listed here).
 const lead = projects.find((p) => p.id === "banter")!;
-const others = ["recapify", "innkeeperpro", "storynest"]
+const others = ["outflow", "recapify", "storynest", "innkeeperpro"]
   .map((id) => projects.find((p) => p.id === id))
   .filter((p): p is Project => Boolean(p));
 const leadPost = getAllPosts().find((p) => p.slug === "webRTC");
