@@ -3,7 +3,7 @@ title: Setting Up My Homelab with Ubuntu Server
 description: No WiFi, no working Ethernet, and a missing package. How I got a fresh Ubuntu Server install online, reachable over SSH, and using its whole drive.
 date: 2026-12-22
 tags: [homelab, linux, ubuntu server, networking]
-cover: /images/homelab-cover.jpeg
+cover: /images/blogs/homelab-setup/2.webp
 coverSize: 1200x675
 coverAlt: My homelab machine running Ubuntu Server.
 draft: false
@@ -15,7 +15,7 @@ Then I logged in and found out I had no internet.
 
 This post covers what it took to go from a fresh install to a server I can actually use: getting WiFi working, connecting over SSH, and claiming the disk space Ubuntu leaves unused.
 
-![The machine I'm using for my homelab](/images/homelab-machine.jpeg)
+![The machine I'm using for my homelab](/images/blogs/homelab-setup/1.webp)
 
 ## Installing Ubuntu Server
 
@@ -23,7 +23,7 @@ I installed Ubuntu Server from a USB stick. There's no desktop, just a terminal,
 
 One tip before you go further: **don't wipe that USB stick after the install.** It ended up saving me.
 
-![The Ubuntu Server installer running from the USB stick](/images/homelab-ubuntu-install.jpeg)
+![The Ubuntu Server installer running from the USB stick](/images/blogs/homelab-setup/3.webp)
 
 ## The first problem: no WiFi
 
@@ -41,7 +41,7 @@ dpkg -l wpasupplicant
 
 The last line of the output started with `un`, which means not installed. `wpasupplicant` is what handles the login to a password-protected WiFi network. Without it, the card works but can't join anything.
 
-![Terminal output showing wpasupplicant is not installed](/images/homelab-wpasupplicant-missing.jpeg)
+![Terminal output showing wpasupplicant is not installed](/images/blogs/homelab-setup/4.webp)
 
 So I needed the internet to install the package that would give me the internet.
 
@@ -63,7 +63,7 @@ cat /sys/class/net/enp0s25/carrier
 
 `1` means there's a link. `0` means there isn't, so try another router port or another cable.
 
-![The Ethernet cable plugged into my router](/images/homelab-ethernet.jpeg)
+![The Ethernet cable plugged into my router](/images/blogs/homelab-setup/5.webp)
 
 ## The fix: installing from the USB stick
 
@@ -77,7 +77,7 @@ lsblk
 
 Look for the partition that matches your USB's size. Mine was `sdb1`. Yours may be different, so use your own name in the next command.
 
-![lsblk output showing the internal drive and the USB installer](/images/homelab-lsblk-usb.jpeg)
+<!-- ![lsblk output showing the internal drive and the USB installer](/images/homelab-lsblk-usb.jpeg) -->
 
 **2. Mount it and look for the package:**
 
@@ -104,7 +104,7 @@ dpkg -l wpasupplicant
 
 The last line should now start with `ii` instead of `un`.
 
-![Terminal output showing wpasupplicant is now installed](/images/homelab-wpasupplicant-installed.jpeg)
+<!-- ![Terminal output showing wpasupplicant is now installed](/images/homelab-wpasupplicant-installed.jpeg) -->
 
 **5. Unmount the USB before pulling it out:**
 
@@ -139,7 +139,7 @@ The `optional: true` line tells the server not to hold up booting while it waits
 
 **Watch the indentation.** This caught me. I had `password` lined up with the WiFi name, when it needs to sit two spaces further in. YAML uses that spacing to know the password belongs to that network. Use spaces, not tabs.
 
-![My Netplan WiFi config, with the network name and password hidden](/images/homelab-netplan-config.jpeg)
+<!-- ![My Netplan WiFi config, with the network name and password hidden](/images/homelab-netplan-config.jpeg) -->
 
 The file contains your WiFi password, so make it readable by root only, then check it for mistakes:
 
@@ -164,7 +164,7 @@ ping -c 3 google.com
 
 You want to see an `inet` address on `wlo1` and replies from the ping.
 
-![A successful ping over WiFi](/images/homelab-ping-success.jpeg)
+<!-- ![A successful ping over WiFi](/images/homelab-ping-success.jpeg) -->
 
 ## Setting up SSH
 
@@ -194,7 +194,7 @@ ssh your-username@192.168.x.x
 
 Type `yes` the first time it asks about the fingerprint, enter your password, and you're in.
 
-![Connected to the server over SSH from my own computer](/images/homelab-ssh.jpeg)
+![Connected to the server over SSH from my own computer](/images/blogs/homelab-setup/6.webp)
 
 Two things worth doing while you're here:
 
@@ -217,7 +217,7 @@ sudo vgs
 - `df -h` shows how much space the system can actually use.
 - `sudo vgs` shows the unallocated space in the `VFree` column.
 
-![Disk layout before expanding, with unallocated space in VFree](/images/homelab-disk-before.jpeg)
+<!-- ![Disk layout before expanding, with unallocated space in VFree](/images/homelab-disk-before.jpeg) -->
 
 It helps to picture LVM as layers. The **physical volume** is the partition on the disk, the **volume group** is a pool of space made from it, and the **logical volume** is the slice of that pool your system lives on. The filesystem sits on top.
 
@@ -247,7 +247,7 @@ sudo resize2fs /dev/ubuntu-vg/ubuntu-lv
 
 Either way, run `df -h` again and the root filesystem should now be close to the full size of your drive.
 
-![df -h after expanding, showing the full drive in use](/images/homelab-disk-after.jpeg)
+<!-- ![df -h after expanding, showing the full drive in use](/images/homelab-disk-after.jpeg) -->
 
 ## What I learned
 
@@ -263,3 +263,5 @@ Right now it's a server that's online, reachable, and using its whole drive. Nex
 It isn't fancy yet, but it's mine, and I understand it better because it didn't work the first time.
 
 If you're running a homelab, I'd love to hear what you host on it and what you'd set up first.
+
+![Connected to the server over SSH from my own computer](/images/blogs/homelab-setup/7.webp)
